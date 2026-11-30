@@ -1,0 +1,54 @@
+name: Check candidate resolver
+on:
+  push:
+    branches: [hd-source-audit]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.5
+      - name: Check stream and resolver
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import requests,xml.etree.ElementTree as E
+          from urllib.parse import quote
+          nested='https://livestream.sunnxt.com/e3b12a222dd341d8b64e2d2ec3432d31/SuryaMovies_IN_index.mpd'
+          url='https://nxliv.com/snxt/proxy.php?url='+nested
+          lines=[]
+          try:
+              r=requests.get(url,timeout=10)
+              lines.append('Surya Movies HTTP '+str(r.status_code))
+              if r.ok:
+                  root=E.fromstring(r.content)
+                  lines.append('Response root: '+root.tag)
+                  lines.append('Representation heights: '+str(sorted({v.get('height') for v in root.findall('.//{*}Representation') if v.get('height')})))
+                  lines.append('Content protection signalled: '+str(bool(root.findall('.//{*}ContentProtection'))))
+          except Exception as e: lines.append(type(e).__name__)
+          Path('resolver-check.txt').write_text('\n'.join(lines)+'\n')
+          src=next(Path('KrishnaTV').rglob('KrishnaProvider.kt')).read_text()
+          fn=src.split('    private fun manifestType',1)[1].split('    private data class Feed',1)[0]
+          checks=[(url,'DASH'),('https://example.org/p?url='+quote(nested,safe=''),'DASH'),('https://example.org/a.M3U8?t=1','M3U8'),('https://example.org/player','null')]
+          script='import java.net.URI\nenum class ExtractorLinkType { DASH,M3U8 }\nfun manifestType'+fn
+          for u,t in checks: script+='check(manifestType("'+u+'") == '+('null' if t=='null' else 'ExtractorLinkType.'+t)+')\n'
+          Path('/tmp/test.kts').write_text(script)
+          PY
+          kotlinc -script /tmp/test.kts
+          echo "Four resolver cases passed" >> resolver-check.txt
+          gradle make
+          echo "CloudStream candidate compiled" >> resolver-check.txt
+      - if: always()
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add resolver-check.txt
+          git diff --cached --quiet || (git commit -m 'Record resolver check [skip ci]' && git push)
