@@ -17,6 +17,23 @@ class KrishnaProvider : MainAPI() {
     override val supportedTypes = setOf(TvType.Live)
     override val mainPage = mainPageOf("malayalam" to "Malayalam", "hindi" to "Hindi", "tamil" to "Tamil", "english" to "English")
 
+    private val manoramaHD = listOf(
+        1080 to "https://fta.ektv.in/live/245/245_0_aac.m3u8",
+        720 to "https://samitaorigin.tangotv.in/MAZHAVILMANORAMAINT/SAMITAORIGIN/tracks-v1a1/mono.m3u8",
+        720 to "https://mumt07.tangotv.in/zHjX9OFlMAZHAVILMANORAMAHD/tracks-v1a1/mono.m3u8"
+    )
+    private data class Direct(val title:String,val url:String,val logo:String,val height:Int,val number:Int,val language:String)
+    @Volatile private var directChannels = emptyList<Direct>()
+    private suspend fun catalog(): List<Direct> {
+        if(directChannels.isNotEmpty()) return directChannels
+        val rows = try {
+            org.json.JSONArray(app.get("https://raw.githubusercontent.com/adarsh7665-dev/Krishna-Tv/main/channels-v5.json",timeout=6).text)
+        } catch(e: java.io.IOException) { return emptyList() } catch(e: org.json.JSONException) { return emptyList() }
+        return (0 until rows.length()).map { i ->
+            val o=rows.getJSONObject(i)
+            Direct(o.getString("title"),o.getString("url"),o.optString("logo"),o.getInt("height"),o.getInt("number"),o.getString("language"))
+        }.also { directChannels=it }
+    }
     private val legacy = "asianet-movies-hd asianet-hd surya-hd surya-movies surya-comedy keralam-hd globeon-television wayanad-vision-plus wayanad-vision-movies cranganore-tv kerala-gtpl-tv janapriyam-tv flowers-tv-usa flowers-tv kairali-tv kairali-we kairali-arabia mazhavil-hd middle-east ntv-uae-hd amrita-tv raj-music-malayalam vibgyor-tv safari-tv kappa-tv dd-malayalam kerala-vision kaumudy-tv magnavision-tv jeevan-tv darshana-tv kasaragod-vision v9-news-vadakkencherry newstar media-plus south-vision tcn-trikaripur k7-keralam ccnet-cherupuzha kcn-kasaragod vtv-entertainment drisya-news-pala new-vision-mundakayam city-channel-kasargod city-vision-kannur network-payyanur utv-utsav drishya-tv ctv-mukkam drisya-tv kerala-today media-today thanima-tv gtv gtv-max periyar-vision powran-tv teak-vision-nilambur nattuvartha-tv cctv-pradeshikam cctv-kunnamkulam n-media-channel starnet-kerala nick-malayalam pravasi-channel-hd kannur-vision vcv-vadakkanchery c-malayalam-tv starnet-vadakkanchery garshom-tv divine-tv media-vision-tv wayanad-vision utv-palakkad harvest-usa pulari-tv n-vision n-vision-music koickal-news victers-channel metro-live malabar-channel malabar-plus swantham-channel kvtv kvtv-news word-to-world goodness-tv harvest-tv-keralam power-vision-tv shalom-tv shalom-global shekinah-tv".split(" ")
     private val pages = java.util.concurrent.ConcurrentHashMap<String, HomePageResponse>()
     private val titles = java.util.concurrent.ConcurrentHashMap<String,String>()
@@ -24,6 +41,24 @@ class KrishnaProvider : MainAPI() {
     private suspend fun document(url: String, seconds: Long) = try {
         app.get(url,referer = mainUrl, timeout = seconds).document
     } catch (e: java.io.IOException) { null }
+
+    private fun manifestType(url: String): ExtractorLinkType? {
+        fun parse(value: String) = runCatching { URI(value) }.getOrNull()
+        fun type(uri: URI?): ExtractorLinkType? {
+            val path = uri?.path.orEmpty()
+            return when {
+                path.endsWith(".mpd", true) -> ExtractorLinkType.DASH
+                path.endsWith(".m3u8", true) -> ExtractorLinkType.M3U8
+                else -> null
+            }
+        }
+        val outer = parse(url) ?: return null
+        return type(outer) ?: outer.rawQuery.orEmpty().split('&').firstNotNullOfOrNull { part ->
+            val value = part.substringAfter('=', "")
+            val nested = runCatching { java.net.URLDecoder.decode(value,"UTF-8") }.getOrNull()
+            type(nested?.let { parse(it) }?.takeIf { it.scheme in listOf("http","https") })
+        }
+    }
 
     private data class Feed(val logo: String?, val streams: List<String>)
     private val playlists = java.util.concurrent.ConcurrentHashMap<String, Map<String,Feed>>()
@@ -41,7 +76,7 @@ class KrishnaProvider : MainAPI() {
                 title = normalized(line.substringAfterLast(',').substringBefore(" (").substringBefore(" ["))
                 logo = Regex("tvg-logo=\"([^\"]+)\"").find(line)?.groupValues?.get(1)
             } else if (line.isNotEmpty() && !line.startsWith("#")) {
-                if (title.isNotEmpty() && line.startsWith("https://") && line.substringBefore('?').endsWith(".m3u8")) {
+                if (title.isNotEmpty() && line.startsWith("https://") && manifestType(line) != null) {
                     val previous = entries[title]
                     entries[title] = Feed(previous?.logo ?: logo, (previous?.streams.orEmpty() + line).distinct().take(3))
                 }
@@ -86,6 +121,23 @@ class KrishnaProvider : MainAPI() {
             val url = "$mainUrl/live/$slug/"
             if (items.none { it.url == url }) items += newLiveSearchResponse(if(slug == "mazhavil-hd") "Mazhavil Manorama" else slug.replace('-',' '), url)
         }
+        if (request.data == "malayalam") {
+            val logo = items.firstOrNull { it.name.contains("Mazhavil", true) && it.posterUrl != null }?.posterUrl
+            items.removeAll { it.name.contains("Mazhavil", true) }
+            if (page == 1) manoramaHD.forEachIndexed { i, source ->
+                items += newLiveSearchResponse("Mazhavil Manorama ${source.first}p · ${i+1}", "$mainUrl/live/mazhavil-hd/#verified-${i+1}") { posterUrl = logo ?: feeds["mazhavilmanorama"]?.logo }
+            }
+        }
+        val direct = catalog().filter { it.language == request.data }
+        val directNames = direct.map { normalized(it.title) }.toSet()
+        val siteLogos = items.associate { normalized(it.name) to it.posterUrl }
+        items.removeAll { normalized(it.name) in directNames }
+        if (page == 1) for (entry in direct) {
+            val label = entry.title + (if(entry.height > 0) " ${entry.height}p" else "") + " · ${entry.number}"
+            items += newLiveSearchResponse(label, "$mainUrl/#direct-" + URLEncoder.encode(entry.url,"UTF-8")) {
+                posterUrl = siteLogos[normalized(entry.title)] ?: entry.logo.takeIf { it.isNotBlank() }
+            }
+        }
         items.forEach { item ->
             titles[item.url] = item.name
             val feed = feeds[normalized(item.name)]
@@ -105,12 +157,30 @@ class KrishnaProvider : MainAPI() {
     }
 
     override suspend fun loadLinks(data: String,isCasting: Boolean,subtitleCallback: (SubtitleFile)->Unit,callback: (ExtractorLink)->Unit): Boolean {
+        if (data.startsWith("$mainUrl/#direct-")) {
+            val url = java.net.URLDecoder.decode(data.substringAfter("#direct-"),"UTF-8")
+            val type = manifestType(url) ?: return false
+            callback(newExtractorLink(name,titles[data] ?: name,url,type) {})
+            return true
+        }
+        if (data.startsWith("$mainUrl/live/mazhavil-hd/#verified-")) {
+            val index = data.substringAfterLast('-').toIntOrNull() ?: return false
+            val (height, stream) = manoramaHD.getOrNull(index-1) ?: return false
+            callback(newExtractorLink(name,"Mazhavil Manorama ${height}p",stream,ExtractorLinkType.M3U8) { quality = height })
+            return true
+        }
         val channel = titles[data] ?: java.net.URLDecoder.decode(data.substringAfter('#',data.trimEnd('/').substringAfterLast('/')).substringBefore("~src~"),"UTF-8").replace('-',' ')
+        val pinned = catalog().firstOrNull { normalized(it.title) == normalized(channel) }
+        if (pinned != null) {
+            val type = manifestType(pinned.url) ?: return false
+            callback(newExtractorLink(name,channel,pinned.url,type) { quality = pinned.height })
+            return true
+        }
         val streams = playByUrl[data]?.streams.orEmpty().toMutableList()
         if (normalized(channel) == "zeetamil") streams.add(0,"https://da86m1sqpm3o0.cloudfront.net/28072023/smil:zeetamil1.smil/playlist.m3u8")
         if (streams.isNotEmpty()) {
             streams.distinct().take(3).forEachIndexed { index, stream ->
-                callback(newExtractorLink(name,"$channel · ${index + 1}",stream,ExtractorLinkType.M3U8) {})
+                callback(newExtractorLink(name,"$channel · ${index + 1}",stream,manifestType(stream) ?: return@forEachIndexed) {})
             }
             return true
         }
@@ -128,15 +198,15 @@ class KrishnaProvider : MainAPI() {
         for (option in options) {
             val response = try { app.post("$mainUrl/wp-admin/admin-ajax.php",referer = page,data = mapOf("action" to "doo_player_ajax","post" to option.attr("data-post"),"nume" to option.attr("data-nume"),"type" to option.attr("data-type"))) } catch(e: java.io.IOException) { continue }
             val embed = runCatching { JSONObject(response.text).optString("embed_url") }.getOrDefault("")
-            if (embed.startsWith("<")) org.jsoup.Jsoup.parse(embed,page).select("iframe[src]").forEach { links += it.absUrl("src") }
+            if (embed.startsWith("<")) org.jsoup.Jsoup.parse(embed,page).select("iframe[src], video[src], source[src]").forEach { links += it.absUrl("src") }
             else if (embed.isNotBlank()) links += URI(page).resolve(embed).toString()
         }
         if (target == null) doc.select("#playeroptions iframe[src], .player_sist iframe[src], video source[src], video[src], .embed iframe[src], .pframe iframe[src], #player iframe[src]").forEach { links += it.absUrl("src") }
         var found = false
         for (url in links.filter { it.startsWith("https://") || it.startsWith("http://") }) {
-            val path = URI(url).path.orEmpty()
-            if (path.endsWith(".m3u8") || path.endsWith(".mpd")) {
-                callback(newExtractorLink(name,target ?: name,url,if(path.endsWith(".mpd")) ExtractorLinkType.DASH else ExtractorLinkType.M3U8) { referer = page })
+            val type = manifestType(url)
+            if (type != null) {
+                callback(newExtractorLink(name,target ?: name,url,type) { referer = page })
                 found = true
             } else if (loadExtractor(url,page,subtitleCallback,callback)) found = true
         }
