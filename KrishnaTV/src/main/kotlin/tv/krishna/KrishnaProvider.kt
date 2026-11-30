@@ -21,7 +21,7 @@ class KrishnaProvider : MainAPI() {
     private val pages = java.util.concurrent.ConcurrentHashMap<String, HomePageResponse>()
     private val titles = java.util.concurrent.ConcurrentHashMap<String,String>()
     private val artByUrl = java.util.concurrent.ConcurrentHashMap<String,String>()
-    private suspend fun document(url: String, seconds: Int) = try {
+    private suspend fun document(url: String, seconds: Long) = try {
         app.get(url,referer = mainUrl, timeout = seconds).document
     } catch (e: java.io.IOException) { null }
 
