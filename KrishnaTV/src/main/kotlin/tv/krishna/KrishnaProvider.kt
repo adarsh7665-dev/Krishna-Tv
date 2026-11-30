@@ -30,6 +30,24 @@ class KrishnaProvider : MainAPI() {
         app.get(url,referer = mainUrl, timeout = seconds).document
     } catch (e: java.io.IOException) { null }
 
+    private fun manifestType(url: String): ExtractorLinkType? {
+        fun parse(value: String) = runCatching { URI(value) }.getOrNull()
+        fun type(uri: URI?): ExtractorLinkType? {
+            val path = uri?.path.orEmpty()
+            return when {
+                path.endsWith(".mpd", true) -> ExtractorLinkType.DASH
+                path.endsWith(".m3u8", true) -> ExtractorLinkType.M3U8
+                else -> null
+            }
+        }
+        val outer = parse(url) ?: return null
+        return type(outer) ?: outer.rawQuery.orEmpty().split('&').firstNotNullOfOrNull { part ->
+            val value = part.substringAfter('=', "")
+            val nested = runCatching { java.net.URLDecoder.decode(value,"UTF-8") }.getOrNull()
+            type(nested?.let { parse(it) }?.takeIf { it.scheme in listOf("http","https") })
+        }
+    }
+
     private data class Feed(val logo: String?, val streams: List<String>)
     private val playlists = java.util.concurrent.ConcurrentHashMap<String, Map<String,Feed>>()
     private val playByUrl = java.util.concurrent.ConcurrentHashMap<String,Feed>()
@@ -46,7 +64,7 @@ class KrishnaProvider : MainAPI() {
                 title = normalized(line.substringAfterLast(',').substringBefore(" (").substringBefore(" ["))
                 logo = Regex("tvg-logo=\"([^\"]+)\"").find(line)?.groupValues?.get(1)
             } else if (line.isNotEmpty() && !line.startsWith("#")) {
-                if (title.isNotEmpty() && line.startsWith("https://") && line.substringBefore('?').endsWith(".m3u8")) {
+                if (title.isNotEmpty() && line.startsWith("https://") && manifestType(line) != null) {
                     val previous = entries[title]
                     entries[title] = Feed(previous?.logo ?: logo, (previous?.streams.orEmpty() + line).distinct().take(3))
                 }
@@ -128,7 +146,7 @@ class KrishnaProvider : MainAPI() {
         if (normalized(channel) == "zeetamil") streams.add(0,"https://da86m1sqpm3o0.cloudfront.net/28072023/smil:zeetamil1.smil/playlist.m3u8")
         if (streams.isNotEmpty()) {
             streams.distinct().take(3).forEachIndexed { index, stream ->
-                callback(newExtractorLink(name,"$channel · ${index + 1}",stream,ExtractorLinkType.M3U8) {})
+                callback(newExtractorLink(name,"$channel · ${index + 1}",stream,manifestType(stream) ?: return@forEachIndexed) {})
             }
             return true
         }
@@ -146,15 +164,15 @@ class KrishnaProvider : MainAPI() {
         for (option in options) {
             val response = try { app.post("$mainUrl/wp-admin/admin-ajax.php",referer = page,data = mapOf("action" to "doo_player_ajax","post" to option.attr("data-post"),"nume" to option.attr("data-nume"),"type" to option.attr("data-type"))) } catch(e: java.io.IOException) { continue }
             val embed = runCatching { JSONObject(response.text).optString("embed_url") }.getOrDefault("")
-            if (embed.startsWith("<")) org.jsoup.Jsoup.parse(embed,page).select("iframe[src]").forEach { links += it.absUrl("src") }
+            if (embed.startsWith("<")) org.jsoup.Jsoup.parse(embed,page).select("iframe[src], video[src], source[src]").forEach { links += it.absUrl("src") }
             else if (embed.isNotBlank()) links += URI(page).resolve(embed).toString()
         }
         if (target == null) doc.select("#playeroptions iframe[src], .player_sist iframe[src], video source[src], video[src], .embed iframe[src], .pframe iframe[src], #player iframe[src]").forEach { links += it.absUrl("src") }
         var found = false
         for (url in links.filter { it.startsWith("https://") || it.startsWith("http://") }) {
-            val path = URI(url).path.orEmpty()
-            if (path.endsWith(".m3u8") || path.endsWith(".mpd")) {
-                callback(newExtractorLink(name,target ?: name,url,if(path.endsWith(".mpd")) ExtractorLinkType.DASH else ExtractorLinkType.M3U8) { referer = page })
+            val type = manifestType(url)
+            if (type != null) {
+                callback(newExtractorLink(name,target ?: name,url,type) { referer = page })
                 found = true
             } else if (loadExtractor(url,page,subtitleCallback,callback)) found = true
         }
