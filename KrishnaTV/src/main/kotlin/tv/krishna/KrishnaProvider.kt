@@ -17,6 +17,11 @@ class KrishnaProvider : MainAPI() {
     override val supportedTypes = setOf(TvType.Live)
     override val mainPage = mainPageOf("malayalam" to "Malayalam", "hindi" to "Hindi", "tamil" to "Tamil", "english" to "English")
 
+    private val manoramaHD = listOf(
+        1080 to "https://fta.ektv.in/live/245/245_0_aac.m3u8",
+        720 to "https://samitaorigin.tangotv.in/MAZHAVILMANORAMAINT/SAMITAORIGIN/tracks-v1a1/mono.m3u8",
+        720 to "https://mumt07.tangotv.in/zHjX9OFlMAZHAVILMANORAMAHD/tracks-v1a1/mono.m3u8"
+    )
     private val legacy = "asianet-movies-hd asianet-hd surya-hd surya-movies surya-comedy keralam-hd globeon-television wayanad-vision-plus wayanad-vision-movies cranganore-tv kerala-gtpl-tv janapriyam-tv flowers-tv-usa flowers-tv kairali-tv kairali-we kairali-arabia mazhavil-hd middle-east ntv-uae-hd amrita-tv raj-music-malayalam vibgyor-tv safari-tv kappa-tv dd-malayalam kerala-vision kaumudy-tv magnavision-tv jeevan-tv darshana-tv kasaragod-vision v9-news-vadakkencherry newstar media-plus south-vision tcn-trikaripur k7-keralam ccnet-cherupuzha kcn-kasaragod vtv-entertainment drisya-news-pala new-vision-mundakayam city-channel-kasargod city-vision-kannur network-payyanur utv-utsav drishya-tv ctv-mukkam drisya-tv kerala-today media-today thanima-tv gtv gtv-max periyar-vision powran-tv teak-vision-nilambur nattuvartha-tv cctv-pradeshikam cctv-kunnamkulam n-media-channel starnet-kerala nick-malayalam pravasi-channel-hd kannur-vision vcv-vadakkanchery c-malayalam-tv starnet-vadakkanchery garshom-tv divine-tv media-vision-tv wayanad-vision utv-palakkad harvest-usa pulari-tv n-vision n-vision-music koickal-news victers-channel metro-live malabar-channel malabar-plus swantham-channel kvtv kvtv-news word-to-world goodness-tv harvest-tv-keralam power-vision-tv shalom-tv shalom-global shekinah-tv".split(" ")
     private val pages = java.util.concurrent.ConcurrentHashMap<String, HomePageResponse>()
     private val titles = java.util.concurrent.ConcurrentHashMap<String,String>()
@@ -86,6 +91,13 @@ class KrishnaProvider : MainAPI() {
             val url = "$mainUrl/live/$slug/"
             if (items.none { it.url == url }) items += newLiveSearchResponse(if(slug == "mazhavil-hd") "Mazhavil Manorama" else slug.replace('-',' '), url)
         }
+        if (request.data == "malayalam") {
+            val logo = items.firstOrNull { it.name.contains("Mazhavil", true) && it.posterUrl != null }?.posterUrl
+            items.removeAll { it.name.contains("Mazhavil", true) }
+            if (page == 1) manoramaHD.forEachIndexed { i, source ->
+                items += newLiveSearchResponse("Mazhavil Manorama ${source.first}p · ${i+1}", "$mainUrl/live/mazhavil-hd/#verified-${i+1}") { posterUrl = logo ?: feeds["mazhavilmanorama"]?.logo }
+            }
+        }
         items.forEach { item ->
             titles[item.url] = item.name
             val feed = feeds[normalized(item.name)]
@@ -105,6 +117,12 @@ class KrishnaProvider : MainAPI() {
     }
 
     override suspend fun loadLinks(data: String,isCasting: Boolean,subtitleCallback: (SubtitleFile)->Unit,callback: (ExtractorLink)->Unit): Boolean {
+        if (data.startsWith("$mainUrl/live/mazhavil-hd/#verified-")) {
+            val index = data.substringAfterLast('-').toIntOrNull() ?: return false
+            val (height, stream) = manoramaHD.getOrNull(index-1) ?: return false
+            callback(newExtractorLink(name,"Mazhavil Manorama ${height}p",stream,ExtractorLinkType.M3U8) { quality = height })
+            return true
+        }
         val channel = titles[data] ?: java.net.URLDecoder.decode(data.substringAfter('#',data.trimEnd('/').substringAfterLast('/')).substringBefore("~src~"),"UTF-8").replace('-',' ')
         val streams = playByUrl[data]?.streams.orEmpty().toMutableList()
         if (normalized(channel) == "zeetamil") streams.add(0,"https://da86m1sqpm3o0.cloudfront.net/28072023/smil:zeetamil1.smil/playlist.m3u8")
