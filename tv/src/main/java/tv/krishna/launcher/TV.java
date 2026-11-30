@@ -64,7 +64,7 @@ public class TV extends Activity {
  WebSettings settings=view.getSettings();settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);
  settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);settings.setMediaPlaybackRequiresUserGesture(false);
  settings.setSupportMultipleWindows(true);settings.setJavaScriptCanOpenWindowsAutomatically(false);
- CookieManager.getInstance().setAcceptThirdPartyCookies(view,true);
+ android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(view,true);
  frame.addView(view);
  view.setWebViewClient(new WebViewClient(){
  public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest req){return req.isForMainFrame() && !page.equals(req.getUrl().toString());}
