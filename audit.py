@@ -26,14 +26,14 @@ def probe(row):
                 with requests.get(urljoin(variant,segment),timeout=8,stream=True) as res:
                     res.raise_for_status()
                     if next(res.iter_content(64),b''):
-                        return [name,height,"manifest and segment reachable"]
+                        return [name,height,"manifest and segment reachable",variant] if '?' not in variant else [name,height,"manifest and segment reachable"]
         return [name,None,"no confirmed HD variant"]
     except Exception as e:
         return [name,None,type(e).__name__]
 rows=set()
-pattern=re.compile(r'Mazhavil|Surya (Comedy|Movies)|Asianet Movies|Movies Now|Star Movies|Sony Pix|Zee Cinema|Sun Movies|Channel V',re.I)
-for lang in ['mal','tam','hin','eng']:
-    body=requests.get('https://iptv-org.github.io/iptv/languages/'+lang+'.m3u',timeout=15).text
+pattern=re.compile(r'Mazhavil|Surya (Comedy|Movies)|Asianet Movies|Movies Now|Star Movies|Sony Pix|Zee Cinema|Sun Movies|Channel V\\b',re.I)
+for url in ['https://iptv-org.github.io/iptv/languages/'+l+'.m3u' for l in ['mal','tam','hin','eng']] + ['https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u']:
+    body=requests.get(url,timeout=15).text
     name=''
     for line in body.splitlines():
         if line.startswith('#EXTINF:'): name=line.split(',')[-1]
