@@ -1,0 +1,21 @@
+[
+    {
+        "iconUrl": "https://bhoomtv.org/wp-content/uploads/2026/07/cropped-BHOOM-TV-Logo.png",
+        "fileHash": "sha256-559ae99642cfebae77d8514273c8f6306e69ffd4b6978dd7df188f5c81e17ee2",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/adarsh7665-dev/Krishna-Tv",
+        "fileSize": 15417,
+        "status": 1,
+        "language": "ml",
+        "authors": [
+            "adarsh7665-dev"
+        ],
+        "tvTypes": [
+            "Live"
+        ],
+        "version": 1,
+        "internalName": "KrishnaTV",
+        "url": "https://raw.githubusercontent.com/adarsh7665-dev/Krishna-Tv/builds/KrishnaTV.cs3",
+        "name": "KrishnaTV"
+    }
+]

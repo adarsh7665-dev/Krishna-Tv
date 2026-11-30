@@ -1,0 +1,8 @@
+{
+  "name": "KrishnaTV",
+  "description": "Movie channels by language",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/adarsh7665-dev/Krishna-Tv/builds/plugins.json"
+  ]
+}
