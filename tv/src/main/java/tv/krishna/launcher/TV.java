@@ -1,57 +1,54 @@
 package tv.krishna.launcher;
-import android.app.*;
-import android.os.Bundle;
-import android.graphics.Color;
-import android.net.Uri;
-import android.view.*;
-import android.webkit.*;
-import android.widget.*;
-import java.io.*;
-import java.util.*;
-import org.json.JSONObject;
+import android.app.*;import android.os.Bundle;import android.view.*;import android.webkit.*;import android.net.Uri;
+import androidx.media3.common.*;import androidx.media3.exoplayer.ExoPlayer;import androidx.media3.ui.PlayerView;
+import androidx.media3.datasource.DefaultHttpDataSource;import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
+import org.json.*;import org.jsoup.*;import org.jsoup.nodes.*;
+import java.net.*;import java.util.*;import java.util.concurrent.*;
 
 public class TV extends Activity {
- final String base="https://bhoomtv.org";
- final String[] sections={"malayalam","hindi","tamil","movie-channels"};
- final String[] names={"Malayalam","Hindi","Tamil","Movies"};
- WebView web; FrameLayout frame; LinearLayout nav; View full; WebChromeClient.CustomViewCallback callback;
- String script; String directory; String selected="";
- boolean listing(String url){return url!=null && url.startsWith(base+"/channel/");}
- @Override public void onCreate(Bundle state){
-  super.onCreate(state);
-  try(Scanner sc=new Scanner(getAssets().open("catalog.js"),"UTF-8")){script=sc.useDelimiter("\\A").next();}
-  catch(IOException e){throw new IllegalStateException(e);}
-  LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(Color.rgb(16,31,34));setContentView(root);
-  nav=new LinearLayout(this);root.addView(nav);TextView brand=new TextView(this);brand.setText("  KrishnaTV   ");brand.setTextSize(24);brand.setTextColor(-1);nav.addView(brand);
-  for(int i=0;i<names.length;i++){final int n=i;Button b=new Button(this);b.setText(names[i]);b.setAllCaps(false);nav.addView(b);b.setOnClickListener(v->{selected="";open(base+"/channel/"+sections[n]+"/");});}
-  frame=new FrameLayout(this);root.addView(frame,new LinearLayout.LayoutParams(-1,0,1));web=new WebView(this);frame.addView(web);
-  WebSettings settings=web.getSettings();settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);settings.setMediaPlaybackRequiresUserGesture(false);
-  CookieManager.getInstance().setAcceptThirdPartyCookies(web,true);
-  web.setWebChromeClient(new WebChromeClient(){
-   public void onShowCustomView(View view,CustomViewCallback c){if(full!=null){c.onCustomViewHidden();return;}full=view;callback=c;nav.setVisibility(View.GONE);web.setVisibility(View.GONE);frame.addView(view,new FrameLayout.LayoutParams(-1,-1));}
-   public void onHideCustomView(){closeFull();}
-  });
-  web.setWebViewClient(new WebViewClient(){
-   @Override public boolean shouldOverrideUrlLoading(WebView w,String url){return navigate(url);}
-   @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest req){return req.isForMainFrame() && navigate(req.getUrl().toString());}
-   public void onPageFinished(WebView w,String url){
-    if(!base.substring(8).equals(Uri.parse(url).getHost()))return;
-    if(listing(url)){directory=url;w.evaluateJavascript("window.krishnaFocus="+JSONObject.quote(selected)+";",null);}
-    w.evaluateJavascript(script,null);w.requestFocus();
-   }
-   public void onReceivedError(WebView w,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame()&&!isFinishing())new AlertDialog.Builder(TV.this).setMessage("The channel page could not load.").setPositiveButton("Retry",(d,i)->w.reload()).setNegativeButton("Back",(d,i)->onBackPressed()).show();}
-  });
-  open(base+"/channel/malayalam/");
- }
- boolean navigate(String url){Uri u=Uri.parse(url);if(!"https".equals(u.getScheme())||!"bhoomtv.org".equals(u.getHost()))return true;
- if(listing(web.getUrl()) && !listing(url))selected=url;return false;}
- void open(String url){directory=url;web.loadUrl(url);}
- void closeFull(){if(full!=null){frame.removeView(full);full=null;web.setVisibility(View.VISIBLE);nav.setVisibility(View.VISIBLE);callback.onCustomViewHidden();}}
- @Override public void onBackPressed(){
- if(full!=null){closeFull();return;}
- if(!listing(web.getUrl()) && directory!=null){web.loadUrl(directory);return;}
- if(web.canGoBack() && listing(web.getUrl()) && web.getUrl().contains("/page/")){String u=web.getUrl();java.util.regex.Matcher m=java.util.regex.Pattern.compile("/page/(\\d+)/?$").matcher(u);if(m.find()){int n=Integer.parseInt(m.group(1));open(u.substring(0,m.start())+(n<=2?"/":"/page/"+(n-1)+"/"));return;}}
- super.onBackPressed();}
- @Override protected void onPause(){web.onPause();super.onPause();}
- @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
+ static final String SITE="https://bhoomtv.org", UA="Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 Chrome/126.0 Mobile Safari/537.36";
+ android.widget.FrameLayout frame;WebView home;PlayerView screen;ExoPlayer player;int generation;
+ ExecutorService pool=Executors.newFixedThreadPool(5);
+ Set<String> started=ConcurrentHashMap.newKeySet();
+ Map<String,JSONObject> records=new ConcurrentHashMap<>();
+ JSONArray seed;
+ public void onCreate(Bundle state){super.onCreate(state);
+ try(Scanner s=new Scanner(getAssets().open("channels.json"),"UTF-8")){seed=new JSONArray(s.useDelimiter("\\A").next());}catch(Exception e){seed=new JSONArray();}
+ frame=new android.widget.FrameLayout(this);setContentView(frame);home=new WebView(this);frame.addView(home);home.setBackgroundColor(0xff161032);home.getSettings().setJavaScriptEnabled(true);home.getSettings().setAllowContentAccess(false);home.setWebViewClient(new WebViewClient(){public boolean shouldOverrideUrlLoading(WebView w,String url){return true;}});home.addJavascriptInterface(this,"TV");home.loadUrl("file:///android_asset/home.html");}
+ void js(String code){runOnUiThread(()->{if(!isDestroyed())home.evaluateJavascript(code,null);});}
+ String key(String s){return s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]","");}
+ @JavascriptInterface public void open(String cat){if(!Arrays.asList("Malayalam","Hindi","Tamil","Movies").contains(cat)||!started.add(cat))return;pool.execute(()->catalog(cat));}
+ JSONObject row(String title,String logo,String page,String num,String stream)throws Exception{JSONObject o=new JSONObject();o.put("id",page+"#"+num+"|"+stream);o.put("title",title);o.put("logo",logo);o.put("page",page);o.put("num",num);o.put("stream",stream);return o;}
+ void emit(String cat,LinkedHashMap<String,JSONObject> rows){JSONArray a=new JSONArray();for(JSONObject o:rows.values()){records.put(o.optString("id"),o);a.put(o);}js("draw("+JSONObject.quote(cat)+","+a+")");}
+ Document get(String url)throws Exception{return Jsoup.connect(url).userAgent(UA).timeout(7000).get();}
+ void catalog(String cat){LinkedHashMap<String,JSONObject> rows=new LinkedHashMap<>();Map<String,String> urls=new HashMap<>();
+ try{
+ for(int i=0;i<seed.length();i++){JSONObject s=seed.getJSONObject(i);String title=s.getString("title");if(!s.optString("url").isEmpty())urls.put(key(title),s.getString("url"));
+ boolean movie=title.toLowerCase(Locale.ROOT).matches(".*(movie|cinema|film|cineplex).*");
+ if(!(cat.equalsIgnoreCase(s.optString("language"))||cat.equals("Movies")&&movie))continue;
+ rows.putIfAbsent(key(title),row(title,s.optString("logo"),s.optString("page"),s.optString("num"),s.getString("url")));}
+ emit(cat,rows);
+ String base=SITE+"/channel/"+(cat.equals("Movies")?"movie-channels":cat.toLowerCase(Locale.ROOT))+"/";String page=base;
+ while(!page.isEmpty()&&!Thread.currentThread().isInterrupted()){Document doc=get(page);
+ for(Element card:doc.select("article")){Element a=card.selectFirst("h3 a[href*=/live/],a[href*=/live/]");if(a==null)continue;
+ String url=a.absUrl("href");Element img=card.selectFirst("img");String logo=img==null?"":img.absUrl("data-src");if(logo.isEmpty()&&img!=null)logo=img.absUrl("src");
+ String title=card.select("h3").text();if(title.isEmpty()&&img!=null)title=img.attr("alt");if(title.isEmpty())continue;
+ if(url.matches("(?i).*/(mollywood|kollywood|bollywood|hollywood)[^/]*/?")){
+ try{for(Element opt:get(url).select("li[data-post][data-nume]")){String child=opt.select(".title").text();if(!child.isEmpty())rows.putIfAbsent(key(child),row(child,logo,url,opt.attr("data-nume"),urls.getOrDefault(key(child),"")));}}catch(Exception ignored){}
+ }else rows.putIfAbsent(key(title),row(title,logo,url,"",urls.getOrDefault(key(title),"")));}
+ emit(cat,rows);int n=page.equals(base)?2:Integer.parseInt(page.replace(base+"page/","").replace("/",""))+1;
+ String next=base+"page/"+n+"/";page=doc.select("a[href]").stream().anyMatch(a->a.absUrl("href").equals(next))?next:"";}
+ }catch(Exception e){started.remove(cat);js("status("+JSONObject.quote(cat)+",'Live directory unavailable. Select this category to retry.')");}}
+ boolean media(String u){return u.startsWith("https://")&&Uri.decode(u).toLowerCase(Locale.ROOT).matches(".*\\.(mpd|m3u8)([?#&].*)?$");}
+ String resolve(JSONObject o)throws Exception{String direct=o.optString("stream");if(media(direct))return direct;String page=o.getString("page");Document d=get(page);
+ for(Element opt:d.select("li[data-post][data-nume]")){if(!o.optString("num").isEmpty()&&!opt.attr("data-nume").equals(o.optString("num")))continue;
+ try{String body=Jsoup.connect(SITE+"/wp-admin/admin-ajax.php").userAgent(UA).referrer(page).timeout(6000).ignoreContentType(true).data("action","doo_player_ajax","post",opt.attr("data-post"),"type",opt.attr("data-type"),"nume",opt.attr("data-nume")).post().text();String u=new JSONObject(body).optString("embed_url");if(u.startsWith("<")){Element el=Jsoup.parse(u,page).selectFirst("iframe[src],video[src],source[src]");if(el!=null)u=el.absUrl("src");}if(media(u))return u;if(u.startsWith("https://"))for(Element el:get(u).select("video[src],source[src]"))if(media(el.absUrl("src")))return el.absUrl("src");}catch(Exception ignored){}}
+ throw new Exception();}
+ @JavascriptInterface public void play(String id){JSONObject o=records.get(id);if(o==null)return;runOnUiThread(()->{if(screen!=null)return;int g=++generation;screen=new PlayerView(this);screen.setBackgroundColor(0xff000000);screen.setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS);frame.addView(screen);home.setVisibility(View.INVISIBLE);screen.requestFocus();getWindow().getDecorView().setSystemUiVisibility(5894);
+ pool.execute(()->{try{String url=resolve(o);runOnUiThread(()->{if(g!=generation||isDestroyed())return;DefaultHttpDataSource.Factory http=new DefaultHttpDataSource.Factory().setUserAgent(UA);if(!o.optString("page").isEmpty())http.setDefaultRequestProperties(Collections.singletonMap("Referer",o.optString("page")));player=new ExoPlayer.Builder(this).setMediaSourceFactory(new DefaultMediaSourceFactory(http)).build();player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon().setForceHighestSupportedBitrate(true).build());screen.setPlayer(player);screen.setControllerAutoShow(false);player.addListener(new Player.Listener(){public void onPlayerError(PlaybackException ex){if(g==generation)failed(o);}});player.setMediaItem(new MediaItem.Builder().setUri(url).setMimeType(Uri.decode(url).toLowerCase(Locale.ROOT).contains(".mpd")?MimeTypes.APPLICATION_MPD:MimeTypes.APPLICATION_M3U8).build());player.prepare();player.play();});}catch(Exception e){runOnUiThread(()->{if(g==generation&&!isDestroyed())failed(o);});}});});}
+ void failed(JSONObject o){closePlayer();new AlertDialog.Builder(this).setMessage(o.optString("title")+" could not play this source.").setPositiveButton("Back to channels",null).show();}
+ void closePlayer(){generation++;if(player!=null){player.release();player=null;}if(screen!=null){frame.removeView(screen);screen=null;}home.setVisibility(View.VISIBLE);home.requestFocus();}
+ public void onBackPressed(){if(screen!=null)closePlayer();else super.onBackPressed();}
+ protected void onStop(){if(screen!=null)closePlayer();super.onStop();}
+ protected void onDestroy(){pool.shutdownNow();home.destroy();super.onDestroy();}
 }
