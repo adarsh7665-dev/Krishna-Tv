@@ -1,0 +1,48 @@
+[
+  [
+    "Asianet Movies (396p)",
+    null,
+    "no confirmed HD variant"
+  ],
+  [
+    "Mazhavil Manorama (576p)",
+    null,
+    "no confirmed HD variant"
+  ],
+  [
+    "Mazhavil Manorama HD (1080p)",
+    1080,
+    "manifest and segment reachable"
+  ],
+  [
+    "Movies Now HD (576p)",
+    null,
+    "no confirmed HD variant"
+  ],
+  [
+    "Outdoor Channel Vietnam (1080p)",
+    1080,
+    "manifest and segment reachable"
+  ],
+  [
+    "Zee Cinema APAC (720p)",
+    null,
+    "HTTPError"
+  ],
+  [
+    "live/mollywood-plus/",
+    "HTTPError"
+  ],
+  [
+    "live/mollywood-tv/",
+    "HTTPError"
+  ],
+  [
+    "live/mazhavil-hd/",
+    "HTTPError"
+  ],
+  [
+    "channel/international-tv/",
+    "HTTPError"
+  ]
+]
