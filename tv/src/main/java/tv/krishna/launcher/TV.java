@@ -12,6 +12,7 @@ public class TV extends Activity {
  Set<String> started=ConcurrentHashMap.newKeySet();
  Map<String,JSONObject> records=new ConcurrentHashMap<>();
  JSONArray seed;
+ WebView embedded;
  public void onCreate(Bundle state){super.onCreate(state);
  try(Scanner s=new Scanner(getAssets().open("channels.json"),"UTF-8")){seed=new JSONArray(s.useDelimiter("\\A").next());}catch(Exception e){seed=new JSONArray();}
  frame=new android.widget.FrameLayout(this);setContentView(frame);home=new WebView(this);frame.addView(home);home.setBackgroundColor(0xff161032);home.getSettings().setJavaScriptEnabled(true);home.getSettings().setAllowContentAccess(false);home.setWebViewClient(new WebViewClient(){public boolean shouldOverrideUrlLoading(WebView w,String url){return true;}});home.addJavascriptInterface(this,"TV");home.loadUrl("file:///android_asset/home.html");}
@@ -34,7 +35,11 @@ public class TV extends Activity {
  String url=a.absUrl("href");Element img=card.selectFirst("img");String logo=img==null?"":img.absUrl("data-src");if(logo.isEmpty()&&img!=null)logo=img.absUrl("src");
  String title=card.select("h3").text();if(title.isEmpty()&&img!=null)title=img.attr("alt");if(title.isEmpty())continue;
  if(url.matches("(?i).*/(mollywood|kollywood|bollywood|hollywood)[^/]*/?")){
- try{for(Element opt:get(url).select("li[data-post][data-nume]")){String child=opt.select(".title").text();if(!child.isEmpty())rows.putIfAbsent(key(child),row(child,logo,url,opt.attr("data-nume"),urls.getOrDefault(key(child),"")));}}catch(Exception ignored){}
+ try{for(Element opt:get(url).select("li[data-post][data-nume]")){String child=opt.select(".title").text();if(!child.isEmpty()){
+ JSONObject existing=rows.get(key(child));
+ if(existing==null)rows.put(key(child),row(child,logo,url,opt.attr("data-nume"),urls.getOrDefault(key(child),"")));
+ else if(existing.optString("page").isEmpty()){existing.put("page",url);existing.put("num",opt.attr("data-nume"));}
+ }}}catch(Exception ignored){}
  }else rows.putIfAbsent(key(title),row(title,logo,url,"",urls.getOrDefault(key(title),"")));}
  emit(cat,rows);int n=page.equals(base)?2:Integer.parseInt(page.replace(base+"page/","").replace("/",""))+1;
  String next=base+"page/"+n+"/";page=doc.select("a[href]").stream().anyMatch(a->a.absUrl("href").equals(next))?next:"";}
@@ -46,8 +51,39 @@ public class TV extends Activity {
  throw new Exception();}
  @JavascriptInterface public void play(String id){JSONObject o=records.get(id);if(o==null)return;runOnUiThread(()->{if(screen!=null)return;int g=++generation;screen=new PlayerView(this);screen.setBackgroundColor(0xff000000);screen.setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS);frame.addView(screen);home.setVisibility(View.INVISIBLE);screen.requestFocus();getWindow().getDecorView().setSystemUiVisibility(5894);
  pool.execute(()->{try{String url=resolve(o);runOnUiThread(()->{if(g!=generation||isDestroyed())return;DefaultHttpDataSource.Factory http=new DefaultHttpDataSource.Factory().setUserAgent(UA);if(!o.optString("page").isEmpty())http.setDefaultRequestProperties(Collections.singletonMap("Referer",o.optString("page")));player=new ExoPlayer.Builder(this).setMediaSourceFactory(new DefaultMediaSourceFactory(http)).build();player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon().setForceHighestSupportedBitrate(true).build());screen.setPlayer(player);screen.setControllerAutoShow(false);player.addListener(new Player.Listener(){public void onPlayerError(PlaybackException ex){if(g==generation)failed(o);}});player.setMediaItem(new MediaItem.Builder().setUri(url).setMimeType(Uri.decode(url).toLowerCase(Locale.ROOT).contains(".mpd")?MimeTypes.APPLICATION_MPD:MimeTypes.APPLICATION_M3U8).build());player.prepare();player.play();});}catch(Exception e){runOnUiThread(()->{if(g==generation&&!isDestroyed())failed(o);});}});});}
- void failed(JSONObject o){closePlayer();new AlertDialog.Builder(this).setMessage(o.optString("title")+" could not play this source.").setPositiveButton("Back to channels",null).show();}
- void closePlayer(){generation++;if(player!=null){player.release();player=null;}if(screen!=null){frame.removeView(screen);screen=null;}home.setVisibility(View.VISIBLE);home.requestFocus();}
+ void failed(JSONObject o){
+ if(embedded==null && o.optString("page").startsWith(SITE+"/live/")){openEmbedded(o);return;}
+ showFailure(o);
+ }
+ void openEmbedded(JSONObject o){
+ if(player!=null){player.release();player=null;}
+ int token=++generation;
+ String page=o.optString("page");
+ embedded=new WebView(this); WebView view=embedded;
+ view.setBackgroundColor(0xff000000);view.setVisibility(View.INVISIBLE);
+ WebSettings settings=view.getSettings();settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);
+ settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);settings.setMediaPlaybackRequiresUserGesture(false);
+ settings.setSupportMultipleWindows(true);settings.setJavaScriptCanOpenWindowsAutomatically(false);
+ CookieManager.getInstance().setAcceptThirdPartyCookies(view,true);
+ frame.addView(view);
+ view.setWebViewClient(new WebViewClient(){
+ public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest req){return req.isForMainFrame() && !page.equals(req.getUrl().toString());}
+ public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest req){
+ String h=req.getUrl().getHost();if(h!=null && (h.endsWith(".doubleclick.net")||h.endsWith(".googlesyndication.com")||h.equals("googlesyndication.com")))
+ return new WebResourceResponse("text/plain","UTF-8",new java.io.ByteArrayInputStream(new byte[0]));return null;}
+ public void onPageFinished(WebView w,String loaded){if(token!=generation||!page.equals(loaded))return;
+ String title=JSONObject.quote(o.optString("title")),num=JSONObject.quote(o.optString("num"));
+ String script="(async()=>{try{const opts=[...document.querySelectorAll('li[data-post][data-nume]')], title="+title+",num="+num+";const matches=opts.filter(x=>x.querySelector('.title')?.textContent.trim().toLowerCase()===title.trim().toLowerCase());const opt=matches.find(x=>x.dataset.nume===num)||matches[0]||(!num&&opts[0]);if(!opt)return;const body=new URLSearchParams({action:'doo_player_ajax',post:opt.dataset.post,type:opt.dataset.type,nume:opt.dataset.nume});const resp=await fetch('/wp-admin/admin-ajax.php',{method:'POST',body});const val=(await resp.json()).embed_url;if(typeof val!=='string')return;const el=new DOMParser().parseFromString(val,'text/html').querySelector('iframe[src],video[src],source[src]');const u=new URL(el?el.getAttribute('src'):val,location.href);if(u.protocol!=='https:')return;const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');f.allow='autoplay; encrypted-media; fullscreen';f.setAttribute('allowfullscreen','');f.style='position:fixed;inset:0;width:100%;height:100%;border:0;background:black;z-index:2147483647';document.body.replaceChildren(f);document.documentElement.style='background:black;overflow:hidden';f.onload=()=>{document.documentElement.dataset.ktPlayerReady='1'};f.src=u.href;}catch(e){}})()";
+ w.evaluateJavascript(script,null);
+ }});view.loadUrl(page);waitForEmbed(view,o,token,0);
+ }
+ void waitForEmbed(WebView view,JSONObject o,int token,int attempt){
+ view.postDelayed(()->{if(token!=generation||isDestroyed())return;
+ view.evaluateJavascript("document.documentElement.dataset.ktPlayerReady==='1'",value->{if(token!=generation)return;
+ if("true".equals(value)){view.setVisibility(View.VISIBLE);view.requestFocus();}
+ else if(attempt>=29)showFailure(o);else waitForEmbed(view,o,token,attempt+1);});},700);}
+ void showFailure(JSONObject o){closePlayer();new AlertDialog.Builder(this).setMessage(o.optString("title")+" could not play this source.").setPositiveButton("Back to channels",null).show();}
+ void closePlayer(){generation++;if(embedded!=null){WebView v=embedded;embedded=null;frame.removeView(v);v.stopLoading();v.destroy();}if(player!=null){player.release();player=null;}if(screen!=null){frame.removeView(screen);screen=null;}home.setVisibility(View.VISIBLE);home.requestFocus();}
  public void onBackPressed(){if(screen!=null)closePlayer();else super.onBackPressed();}
  protected void onStop(){if(screen!=null)closePlayer();super.onStop();}
  protected void onDestroy(){pool.shutdownNow();home.destroy();super.onDestroy();}
