@@ -34,6 +34,14 @@ jobs:
                   lines.append('Representation heights: '+str(sorted({v.get('height') for v in root.findall('.//{*}Representation') if v.get('height')})))
                   lines.append('Content protection signalled: '+str(bool(root.findall('.//{*}ContentProtection'))))
           except Exception as e: lines.append(type(e).__name__)
+          for kind, address in [('origin MPD',nested),('video segment',nested.replace('.mpd','_video_729_0_12618252.mp4?m=1783337951')),('audio segment',nested.replace('.mpd','_audio_713_0_12618254.mp4?m=1783337951'))]:
+              try:
+                  with requests.get(address,timeout=10,stream=True) as check:
+                      lines.append(kind+' HTTP '+str(check.status_code))
+                      if kind=='origin MPD' and check.ok:
+                          mpd=E.fromstring(check.content)
+                          lines.append('Origin heights: '+str(sorted({n.get('height') for n in mpd.findall('.//{*}Representation') if n.get('height')})))
+              except Exception as e: lines.append(kind+' '+type(e).__name__)
           Path('resolver-check.txt').write_text('\n'.join(lines)+'\n')
           src=next(Path('KrishnaTV').rglob('KrishnaProvider.kt')).read_text()
           fn=src.split('    private fun manifestType',1)[1].split('    private data class Feed',1)[0]
