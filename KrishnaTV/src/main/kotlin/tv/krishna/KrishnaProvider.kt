@@ -53,12 +53,13 @@ class KrishnaProvider : MainAPI() {
 
     private fun label(e: Element) = e.selectFirst(".title")?.text() ?: e.text()
     private fun image(e: Element): String? {
-        val img = e.selectFirst("img") ?: return null
+        val img = e.selectFirst("img") ?: e.closest("article")?.selectFirst("img") ?: return null
         return listOf("data-src","data-lazy-src","data-original","src").map { img.absUrl(it) }.firstOrNull { it.startsWith("http") && !it.contains("placeholder",true) } ?: img.attr("srcset").substringBefore(' ').takeIf { it.startsWith("https://") }
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
-        val base = "$mainUrl/channel/${request.data}/"
+        val category = if (request.data == "english") "international-tv" else request.data
+        val base = "$mainUrl/channel/$category/"
         val key = if (page == 1) base else "${base}page/$page/"
         val (doc,feeds) = coroutineScope {
             val directory = async { document(key,5) }
@@ -75,7 +76,7 @@ class KrishnaProvider : MainAPI() {
                 if (children.isEmpty()) items += newLiveSearchResponse(title,url) { posterUrl = art; posterHeaders = mapOf("Referer" to mainUrl) }
                 for (option in children) {
                     val child = label(option)
-                    if (child.isNotBlank()) items += newLiveSearchResponse(child, url + "#" + URLEncoder.encode(child,"UTF-8")) { posterUrl = art; posterHeaders = mapOf("Referer" to mainUrl) }
+                    if (child.isNotBlank()) items += newLiveSearchResponse(child, url + "#" + URLEncoder.encode(child,"UTF-8") + "~src~" + option.attr("data-nume")) { posterUrl = art; posterHeaders = mapOf("Referer" to mainUrl) }
                 }
             } else items += newLiveSearchResponse(title,url) { posterUrl = art; posterHeaders = mapOf("Referer" to mainUrl) }
         }
@@ -98,7 +99,7 @@ class KrishnaProvider : MainAPI() {
 
     override suspend fun load(url: String): LoadResponse {
         val page = url.substringBefore('#')
-        val title = URI(url).rawFragment?.let { java.net.URLDecoder.decode(it,"UTF-8") } ?: titles[url] ?: page.trimEnd('/').substringAfterLast('/').replace('-',' ')
+        val title = titles[url] ?: URI(url).rawFragment?.let { java.net.URLDecoder.decode(it.substringBefore("~src~"),"UTF-8") } ?: page.trimEnd('/').substringAfterLast('/').replace('-',' ')
         return newLiveStreamLoadResponse(title,url,url) { posterUrl = artByUrl[url] }
     }
 
@@ -113,9 +114,11 @@ class KrishnaProvider : MainAPI() {
             return true
         }
         val doc = document(page,8) ?: return false
-        val target = URI(data).rawFragment?.let { java.net.URLDecoder.decode(it,"UTF-8") }
+        val fragment = URI(data).rawFragment
+        val number = fragment?.substringAfter("~src~","")?.takeIf { it.isNotEmpty() }
+        val target = fragment?.let { java.net.URLDecoder.decode(it.substringBefore("~src~"),"UTF-8") }
         val links = mutableSetOf<String>()
-        val options = doc.select("li[data-post][data-nume]").toList().filter { target == null || label(it) == target }
+        val options = doc.select("li[data-post][data-nume]").toList().filter { target == null || (label(it) == target && (number == null || it.attr("data-nume") == number)) }
         for (option in options) {
             val response = try { app.post("$mainUrl/wp-admin/admin-ajax.php",referer = page,data = mapOf("action" to "doo_player_ajax","post" to option.attr("data-post"),"nume" to option.attr("data-nume"),"type" to option.attr("data-type"))) } catch(e: java.io.IOException) { continue }
             val embed = runCatching { JSONObject(response.text).optString("embed_url") }.getOrDefault("")
