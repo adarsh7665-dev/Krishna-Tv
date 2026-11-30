@@ -39,7 +39,32 @@ for url in ['https://iptv-org.github.io/iptv/languages/'+l+'.m3u' for l in ['mal
         if line.startswith('#EXTINF:'): name=line.split(',')[-1]
         elif line.startswith('http') and pattern.search(name): rows.add((name,line))
 report=list(concurrent.futures.ThreadPoolExecutor(10).map(probe,sorted(rows)))
-for page in ['live/mollywood-plus/','live/mollywood-tv/','live/mazhavil-hd/','channel/international-tv/']:
+# Discover each directory page and include every listed channel page in the audit.
+pages={'live/mollywood-plus/','live/mollywood-tv/','live/mazhavil-hd/'}
+for language in ['malayalam','tamil','hindi','international-tv']:
+    start='https://bhoomtv.org/channel/'+language+'/'
+    pending=[start]
+    seen=set()
+    while pending:
+        listing=pending.pop()
+        if listing in seen: continue
+        seen.add(listing)
+        try:
+            response=requests.get(listing,timeout=10)
+            response.raise_for_status()
+            doc=BeautifulSoup(response.content,'html.parser')
+            channels=set()
+            for anchor in doc.select('article a[href]'):
+                url=urljoin(listing,anchor['href'])
+                if url.startswith('https://bhoomtv.org/live/'): channels.add(url.split('bhoomtv.org/')[1])
+            pages.update(channels)
+            report.append([listing,'directory entries',len(channels)])
+            for anchor in doc.select('a[href]'):
+                url=urljoin(listing,anchor['href'])
+                if re.fullmatch(re.escape(start)+r'page/\d+/',url) and url not in seen: pending.append(url)
+        except requests.RequestException as e:
+            report.append([listing,'directory failed',str(e).split(' for url')[0]])
+for page in sorted(pages):
     try:
         url='https://bhoomtv.org/'+page
         doc=BeautifulSoup(get(url),'html.parser')
@@ -47,7 +72,7 @@ for page in ['live/mollywood-plus/','live/mollywood-tv/','live/mazhavil-hd/','ch
         report.append([page,'options',len(choices),'tiles',len(doc.select('article'))])
         for el in choices:
             title=el.select_one('.title')
-            if title and pattern.search(title.get_text()):
+            if title:
                 try:
                     r=requests.post(urljoin(url,'/wp-admin/admin-ajax.php'),data={'action':'doo_player_ajax','post':el.get('data-post'),'type':el.get('data-type'),'nume':el.get('data-nume')},headers={'Referer':url},timeout=6)
                     embed=r.json().get('embed_url','')
