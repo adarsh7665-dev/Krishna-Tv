@@ -5,24 +5,59 @@
     "no confirmed HD variant"
   ],
   [
+    "Mazhavil Manorama (396p)",
+    null,
+    "no confirmed HD variant"
+  ],
+  [
     "Mazhavil Manorama (576p)",
     null,
     "no confirmed HD variant"
   ],
   [
+    "Mazhavil Manorama (576p)",
+    null,
+    "HTTPError"
+  ],
+  [
+    "Mazhavil Manorama (576p)",
+    null,
+    "no confirmed HD variant"
+  ],
+  [
+    "Mazhavil Manorama (576p)",
+    720,
+    "manifest and segment reachable",
+    "https://samitaorigin.tangotv.in/MAZHAVILMANORAMAINT/SAMITAORIGIN/tracks-v1a1/mono.m3u8"
+  ],
+  [
     "Mazhavil Manorama HD (1080p)",
     1080,
-    "manifest and segment reachable"
+    "manifest and segment reachable",
+    "https://fta.ektv.in/live/245/245_0_aac.m3u8"
+  ],
+  [
+    "Mazhavil Manorama HD (1080p)",
+    1080,
+    "manifest and segment reachable",
+    "https://mmtv-vglivessai.akamaized.net/v1/manifest/673630b269b766886555eebfddd4f27f3de3ab50/f8a0827f-030f-4a0d-b7e5-338996c09a5b/8da14bfd-4470-4600-85a0-ed38d97d66fe/3.m3u8"
+  ],
+  [
+    "Mazhavil Manorama HD (576p)",
+    1080,
+    "manifest and segment reachable",
+    "http://103.175.73.12:8080/live/245/245_0.m3u8"
+  ],
+  [
+    "Mazhavil Manorama HD (576p)",
+    720,
+    "manifest and segment reachable",
+    "https://mumt07.tangotv.in/zHjX9OFlMAZHAVILMANORAMAHD/tracks-v1a1/mono.m3u8"
   ],
   [
     "Movies Now HD (576p)",
     null,
     "no confirmed HD variant"
-  ],
-  [
-    "Outdoor Channel Vietnam (1080p)",
-    1080,
-    "manifest and segment reachable"
   ],
   [
     "Zee Cinema APAC (720p)",
