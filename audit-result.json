@@ -40,7 +40,7 @@
     "Mazhavil Manorama HD (1080p)",
     1080,
     "manifest and segment reachable",
-    "https://mmtv-vglivessai.akamaized.net/v1/manifest/673630b269b766886555eebfddd4f27f3de3ab50/f8a0827f-030f-4a0d-b7e5-338996c09a5b/8da14bfd-4470-4600-85a0-ed38d97d66fe/3.m3u8"
+    "https://mmtv-vglivessai.akamaized.net/v1/manifest/673630b269b766886555eebfddd4f27f3de3ab50/f8a0827f-030f-4a0d-b7e5-338996c09a5b/eb528ff2-d954-4a5f-9778-b4e6c6bbb054/3.m3u8"
   ],
   [
     "Mazhavil Manorama HD (576p)",
@@ -65,19 +65,35 @@
     "HTTPError"
   ],
   [
-    "live/mollywood-plus/",
-    "HTTPError"
+    "https://bhoomtv.org/channel/malayalam/",
+    "directory failed",
+    "403 Client Error: Forbidden"
   ],
   [
-    "live/mollywood-tv/",
-    "HTTPError"
+    "https://bhoomtv.org/channel/tamil/",
+    "directory failed",
+    "403 Client Error: Forbidden"
+  ],
+  [
+    "https://bhoomtv.org/channel/hindi/",
+    "directory failed",
+    "403 Client Error: Forbidden"
+  ],
+  [
+    "https://bhoomtv.org/channel/international-tv/",
+    "directory failed",
+    "403 Client Error: Forbidden"
   ],
   [
     "live/mazhavil-hd/",
     "HTTPError"
   ],
   [
-    "channel/international-tv/",
+    "live/mollywood-plus/",
+    "HTTPError"
+  ],
+  [
+    "live/mollywood-tv/",
     "HTTPError"
   ]
 ]
