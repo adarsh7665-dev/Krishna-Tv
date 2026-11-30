@@ -1,0 +1,28 @@
+name: Assemble Android TV APK
+on:
+  push:
+    branches: [android-tv]
+    paths: ['tv/**', '.github/workflows/android-tv.yml']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: gradle -p tv assembleDebug
+      - name: Verify signed APK
+        run: |
+          cp tv/build/outputs/apk/debug/*.apk KrishnaTV.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify KrishnaTV.apk
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create android-tv-1.0 KrishnaTV.apk --target "$GITHUB_SHA" --title "KrishnaTV Android TV 1.0" --notes "Standalone Android TV installation package."
