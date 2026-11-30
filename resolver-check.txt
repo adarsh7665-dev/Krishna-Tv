@@ -1,3 +1,6 @@
 Surya Movies HTTP 403
+origin MPD HTTP 403
+video segment HTTP 403
+audio segment HTTP 403
 Four resolver cases passed
 CloudStream candidate compiled
