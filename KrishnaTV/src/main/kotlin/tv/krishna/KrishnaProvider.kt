@@ -25,10 +25,10 @@ class KrishnaProvider : MainAPI() {
         app.get(url,referer = mainUrl, timeout = seconds).document
     } catch (e: java.io.IOException) { null }
 
-    private data class Feed(val logo: String?, val stream: String)
+    private data class Feed(val logo: String?, val streams: List<String>)
     private val playlists = java.util.concurrent.ConcurrentHashMap<String, Map<String,Feed>>()
     private val playByUrl = java.util.concurrent.ConcurrentHashMap<String,Feed>()
-    private fun normalized(value: String) = value.lowercase().replace(Regex("\\b(hd|fhd|sd)\\b"), "").filter { it.isLetterOrDigit() }
+    private fun normalized(value: String) = value.lowercase().replace(Regex("""\s*[-–:]?\s*(?:stream|server|source)\s*#?\d+\s*$"""), "").replace("mazhavil m ", "mazhavil manorama ").replace(Regex("\\b(hd|fhd|sd)\\b"), "").filter { it.isLetterOrDigit() }
     private suspend fun playlist(language: String): Map<String,Feed> {
         playlists[language]?.let { return it }
         val code = mapOf("malayalam" to "mal","tamil" to "tam","english" to "eng","hindi" to "hin")[language] ?: return emptyMap()
@@ -42,7 +42,8 @@ class KrishnaProvider : MainAPI() {
                 logo = Regex("tvg-logo=\"([^\"]+)\"").find(line)?.groupValues?.get(1)
             } else if (line.isNotEmpty() && !line.startsWith("#")) {
                 if (title.isNotEmpty() && line.startsWith("https://") && line.substringBefore('?').endsWith(".m3u8")) {
-                    entries.putIfAbsent(title,Feed(logo,line))
+                    val previous = entries[title]
+                    entries[title] = Feed(previous?.logo ?: logo, (previous?.streams.orEmpty() + line).distinct().take(3))
                 }
                 title = ""
             }
@@ -81,7 +82,7 @@ class KrishnaProvider : MainAPI() {
             } else items += newLiveSearchResponse(title,url) { posterUrl = art; posterHeaders = mapOf("Referer" to mainUrl) }
         }
         if (items.isEmpty()) pages[key]?.let { return it }
-        if (page == 1 && request.data == "malayalam") for (slug in legacy) {
+        if (items.isEmpty() && page == 1 && request.data == "malayalam") for (slug in legacy) {
             val url = "$mainUrl/live/$slug/"
             if (items.none { it.url == url }) items += newLiveSearchResponse(if(slug == "mazhavil-hd") "Mazhavil Manorama" else slug.replace('-',' '), url)
         }
@@ -94,7 +95,7 @@ class KrishnaProvider : MainAPI() {
             }
             item.posterUrl?.let { art -> artByUrl[item.url] = art }
         }
-        return newHomePageResponse(listOf(HomePageList(request.name,items.distinctBy { it.url })),hasNext = doc?.select("a[href]")?.any { it.absUrl("href").trimEnd('/') == "${base}page/${page+1}" } == true).also { if(items.isNotEmpty()) pages[key] = it }
+        return newHomePageResponse(listOf(HomePageList(request.name,items.distinctBy { it.url }.groupBy { normalized(it.name) }.values.flatMap { variants -> variants.sortedByDescending { playByUrl.containsKey(it.url) }.take(3) })),hasNext = doc?.select("a[href]")?.any { it.absUrl("href").trimEnd('/') == "${base}page/${page+1}" } == true).also { if(items.isNotEmpty()) pages[key] = it }
     }
 
     override suspend fun load(url: String): LoadResponse {
@@ -104,8 +105,13 @@ class KrishnaProvider : MainAPI() {
     }
 
     override suspend fun loadLinks(data: String,isCasting: Boolean,subtitleCallback: (SubtitleFile)->Unit,callback: (ExtractorLink)->Unit): Boolean {
-        playByUrl[data]?.let { feed ->
-            callback(newExtractorLink(name,titles[data] ?: name,feed.stream,ExtractorLinkType.M3U8) {})
+        val channel = titles[data] ?: java.net.URLDecoder.decode(data.substringAfter('#',data.trimEnd('/').substringAfterLast('/')).substringBefore("~src~"),"UTF-8").replace('-',' ')
+        val streams = playByUrl[data]?.streams.orEmpty().toMutableList()
+        if (normalized(channel) == "zeetamil") streams.add(0,"https://da86m1sqpm3o0.cloudfront.net/28072023/smil:zeetamil1.smil/playlist.m3u8")
+        if (streams.isNotEmpty()) {
+            streams.distinct().take(3).forEachIndexed { index, stream ->
+                callback(newExtractorLink(name,"$channel · ${index + 1}",stream,ExtractorLinkType.M3U8) {})
+            }
             return true
         }
         val page = data.substringBefore('#')
