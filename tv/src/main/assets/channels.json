@@ -1,12 +1,5 @@
 [
  {
-  "title": "STAR Utsav",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
   "title": "SONY SAB HD",
   "language": "Hindi",
   "url": "",
@@ -97,13 +90,6 @@
   "source": "BhoomTV"
  },
  {
-  "title": "Star Gold",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
   "title": "Sony MAX HD",
   "language": "Hindi",
   "url": "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8",
@@ -142,13 +128,6 @@
   "option": "Colors Cineplex HD",
   "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_CINEPLEX/images/LOGO_HD/image.png",
   "source": "BhoomTV"
- },
- {
-  "title": "&pictures",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
  },
  {
   "title": "Star Bharat HD",
@@ -191,13 +170,6 @@
   "source": "BhoomTV"
  },
  {
-  "title": "Star Utsav Movies",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
   "title": "Sony Wah",
   "language": "Hindi",
   "url": "",
@@ -216,13 +188,6 @@
   "option": "Colors Cineplex Superhits",
   "logo": "",
   "source": "BhoomTV"
- },
- {
-  "title": "Colors Cineplex Bollywood",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
  },
  {
   "title": "B4U Kadak",
@@ -323,34 +288,6 @@
   "source": "BhoomTV"
  },
  {
-  "title": "Star Gold 2",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
-  "title": "Star Gold Select",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
-  "title": "Star Gold Thrills",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
-  "title": "Star Gold Romance",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
   "title": "Sony MAX 2",
   "language": "Hindi",
   "url": "",
@@ -397,20 +334,6 @@
   "url": "https://airtelapp.shemaroo.com/shemarooumang/smil:shemarooumangadp.smil/playlist.m3u8",
   "logo": "https://dtil.tmsimg.com/assets/s143779_ld_h15_aa.png?lock=720x540",
   "source": "Existing"
- },
- {
-  "title": "Ishara TV",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
-  "title": "Nazara",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
  },
  {
   "title": "Dangal 2",
@@ -478,13 +401,6 @@
   "url": "https://cdn.pishow.tv/ott/live/1013/master.m3u8",
   "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_MANORANJAN_TV/images/LOGO_HD/image.png",
   "source": "Existing"
- },
- {
-  "title": "Abzy Movies",
-  "language": "Hindi",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
  },
  {
   "title": "MTV India",
@@ -766,13 +682,6 @@
   "source": "BhoomTV"
  },
  {
-  "title": "Sakhi TV",
-  "language": "Malayalam",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
   "title": "KITE Victers",
   "language": "Malayalam",
   "url": "https://932y4x26ljv8-hls-live.5centscdn.com/victers/tv.stream/playlist.m3u8",
@@ -792,20 +701,6 @@
   "source": "Existing"
  },
  {
-  "title": "KITE Victers Plus",
-  "language": "Malayalam",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
-  "title": "Star Sports 1 Malayalam",
-  "language": "Malayalam",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
   "title": "Discovery Channel HD",
   "language": "Malayalam",
   "url": "",
@@ -816,54 +711,12 @@
   "source": "BhoomTV"
  },
  {
-  "title": "National Geographic",
-  "language": "Malayalam",
-  "url": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",
-  "source": "unavailable"
- },
- {
-  "title": "Animal Planet",
-  "language": "Malayalam",
-  "url": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png",
-  "source": "unavailable"
- },
- {
-  "title": "Sony BBC Earth",
-  "language": "Malayalam",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
-  "title": "Disney Channel",
-  "language": "Malayalam",
-  "url": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/2024_Disney_Channel_text_logo.svg/960px-2024_Disney_Channel_text_logo.svg.png",
-  "source": "unavailable"
- },
- {
-  "title": "Nickelodeon",
-  "language": "Malayalam",
-  "url": "",
-  "logo": "https://i.imgur.com/E84jnP8.png",
-  "source": "unavailable"
- },
- {
   "title": "Pogo",
   "language": "Malayalam",
   "url": "",
   "logo": "",
   "source": "BhoomTV",
   "page": "https://bhoomtv.org/live/pogo/"
- },
- {
-  "title": "Hungama TV",
-  "language": "Malayalam",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
  },
  {
   "language": "Malayalam",
@@ -873,13 +726,6 @@
   "url": "https://r2.amml.in/sony-yay/live.m3u8",
   "logo": "https://dtil.tmsimg.com/assets/s159100_ld_h15_aa.png?lock=720x540",
   "source": "Existing"
- },
- {
-  "title": "Super Hungama",
-  "language": "Malayalam",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
  },
  {
   "title": "Sun TV HD",
@@ -952,20 +798,6 @@
   "source": "BhoomTV"
  },
  {
-  "title": "Star Vijay Super",
-  "language": "Tamil",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
-  "title": "Zee Thirai",
-  "language": "Tamil",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
   "title": "Colors Tamil HD",
   "language": "Tamil",
   "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorstamilhd11.smil/playlist.m3u8",
@@ -994,13 +826,6 @@
   "option": "",
   "logo": "",
   "source": "BhoomTV"
- },
- {
-  "title": "Star Vijay Takkar",
-  "language": "Tamil",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
  },
  {
   "title": "Murasu TV",
@@ -1160,20 +985,6 @@
   "source": "BhoomTV"
  },
  {
-  "title": "Mega TV",
-  "language": "Tamil",
-  "url": "",
-  "logo": "https://i.imgur.com/MiPdjSX.png",
-  "source": "unavailable"
- },
- {
-  "title": "Mega 24",
-  "language": "Tamil",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
   "title": "Vendhar TV",
   "language": "Tamil",
   "url": "https://mumt04.tangotv.in/m18aqlK4VENDHARTV/index.m3u8",
@@ -1233,13 +1044,6 @@
   "source": "BhoomTV"
  },
  {
-  "title": "Mega Music",
-  "language": "Tamil",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
   "title": "Raj Musix",
   "language": "Tamil",
   "url": "",
@@ -1248,20 +1052,6 @@
   "option": "",
   "logo": "",
   "source": "BhoomTV"
- },
- {
-  "title": "Blacksheep TV",
-  "language": "Tamil",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
-  "title": "Captain TV",
-  "language": "Tamil",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
  },
  {
   "title": "Peppers TV",
@@ -1281,13 +1071,6 @@
   "url": "https://cdn.pishow.tv/ott/live/1383/master.m3u8",
   "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Peppers_TV.png",
   "source": "Existing"
- },
- {
-  "title": "Star Movies",
-  "language": "English",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
  },
  {
   "title": "Movies Now HD",
@@ -1320,13 +1103,6 @@
   "source": "BhoomTV"
  },
  {
-  "title": "Colors Infinity",
-  "language": "English",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
   "title": "Romedy Now",
   "language": "English",
   "url": "",
@@ -1335,13 +1111,6 @@
   "option": "",
   "logo": "",
   "source": "BhoomTV"
- },
- {
-  "title": "Star Movies Select",
-  "language": "English",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
  },
  {
   "title": "MN+ HD",
@@ -1354,20 +1123,6 @@
   "source": "BhoomTV"
  },
  {
-  "title": "&flix",
-  "language": "English",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
-  "title": "Disney International HD",
-  "language": "English",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
   "title": "Discovery Channel HD",
   "language": "English",
   "url": "",
@@ -1376,13 +1131,6 @@
   "option": "",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",
   "source": "BhoomTV"
- },
- {
-  "title": "National Geographic",
-  "language": "English",
-  "url": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",
-  "source": "unavailable"
  },
  {
   "title": "History TV18 HD",
@@ -1433,27 +1181,6 @@
   "option": "",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png",
   "source": "BhoomTV"
- },
- {
-  "title": "Nat Geo Wild",
-  "language": "English",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
-  "title": "Zee Zest",
-  "language": "English",
-  "url": "",
-  "logo": "",
-  "source": "unavailable"
- },
- {
-  "title": "Travelxp",
-  "language": "English",
-  "url": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TRAVELXP/images/LOGO_HD/image.png",
-  "source": "unavailable"
  },
  {
   "title": "Bollywood Movies",
