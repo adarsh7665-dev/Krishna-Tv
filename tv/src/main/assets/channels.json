@@ -1454,5 +1454,79 @@
   "url": "",
   "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TRAVELXP/images/LOGO_HD/image.png",
   "source": "unavailable"
+ },
+ {
+  "title": "Bollywood Movies",
+  "language": "Hindi",
+  "url": "",
+  "page": "https://bhoomtv.org/live/bollywood-movies/",
+  "logo": "",
+  "source": "BhoomTV"
+ },
+ {
+  "title": "Bollywood Pictures",
+  "language": "Hindi",
+  "url": "",
+  "page": "https://bhoomtv.org/live/bollywood-pictures/",
+  "logo": "",
+  "source": "BhoomTV"
+ },
+ {
+  "title": "Bollywood Colors",
+  "language": "Hindi",
+  "url": "",
+  "page": "https://bhoomtv.org/live/bollywood-colors/",
+  "logo": "",
+  "source": "BhoomTV"
+ },
+ {
+  "title": "Bollywood Gold",
+  "language": "Hindi",
+  "url": "",
+  "page": "https://bhoomtv.org/live/bollywood-gold/",
+  "logo": "",
+  "source": "BhoomTV"
+ },
+ {
+  "title": "NH BollyFlix",
+  "language": "Hindi",
+  "url": "",
+  "page": "https://bhoomtv.org/live/nh-bollyflix/",
+  "logo": "",
+  "source": "BhoomTV"
+ },
+ {
+  "title": "Anmol Cinema 2",
+  "language": "Hindi",
+  "url": "",
+  "page": "https://bhoomtv.org/live/bollywood-cinema/",
+  "num": "9",
+  "option": "Anmol Cinema 2",
+  "logo": "",
+  "source": "BhoomTV"
+ },
+ {
+  "title": "Tamil Thirai",
+  "language": "Tamil",
+  "url": "",
+  "page": "https://bhoomtv.org/live/tamil-thirai/",
+  "logo": "",
+  "source": "BhoomTV"
+ },
+ {
+  "title": "Thalaivar Hits",
+  "language": "Tamil",
+  "url": "",
+  "page": "https://bhoomtv.org/live/thalaivar-hits/",
+  "logo": "",
+  "source": "BhoomTV"
+ },
+ {
+  "title": "NH Tamil Gold",
+  "language": "Tamil",
+  "url": "",
+  "page": "https://bhoomtv.org/live/nh-tamil-gold/",
+  "logo": "",
+  "source": "BhoomTV"
  }
 ]
