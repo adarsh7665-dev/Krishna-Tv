@@ -36,13 +36,15 @@
   "post": "24752",
   "type": "movie",
   "feeds": [
-   "1",
-   "2",
    "3",
-   "4",
+   "2",
    "5"
   ],
-  "player": "https://b4uplay.com/api/vyz/play.php?id=2"
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fda86m1sqpm3o0.cloudfront.net%2F230822%2Fzeetvapachd.smil%2Fplaylist.m3u8&id=24752&type=mp4",
+  "alternates": {
+   "2": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fd47ddb99.wurl.com%2Fmaster%2Ff36d25e7e52f1ba8d7e56eb859c636563214f541%2FU2Ftc3VuZy1kZV9aZWVUVkhEVUtHZXJtYW55X0hMUw%2Fplaylist.m3u8%3Fads.wurl_channel%3D2121&id=24752&type=mp4",
+   "5": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fda86m1sqpm3o0.cloudfront.net%2F260723%2Fsmil%3Azeetvapac.smil%2Fplaylist.m3u8&id=24752&type=mp4"
+  }
  },
  {
   "title": "Dangal",
