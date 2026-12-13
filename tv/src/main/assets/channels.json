@@ -2,1258 +2,1612 @@
  {
   "title": "SONY SAB HD",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-dhamaka/",
-  "num": "4",
   "option": "Sony SAB HD",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sonysab",
+  "post": "28005",
+  "type": "movie",
+  "feeds": [
+   "3"
+  ],
+  "player": "https://bhoomsports.online/sliv/play.php?pid=1000196517"
  },
  {
   "title": "STAR Plus",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-plus/",
-  "num": "11",
   "option": "Star Plus USA",
-  "logo": "https://i.imgur.com/xWxNy3L.png",
-  "source": "BhoomTV"
+  "art": "starplus",
+  "post": "24752",
+  "type": "movie",
+  "feeds": [
+   "11",
+   "12",
+   "13"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fyupp-music.keralive.workers.dev%2Fv1%2Fmaster%2Fa0d007312bfd99c47f76b77ae26b1ccdaae76cb1%2Fstarplushdus_us_https%2Findex.m3u8&id=24752&type=mp4"
  },
  {
   "title": "Zee TV HD",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-plus/",
-  "num": "1",
   "option": "Zee TV HD",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "zeetv",
+  "post": "24752",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=2"
  },
  {
   "title": "Dangal",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/dangal-tv/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Dangal TV - Stream 1",
+  "art": "dangal",
+  "post": "14426",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Flive-dangal.akamaized.net%2Fliveabr%2Fplaylist.m3u8&id=14426&type=mp4"
  },
  {
   "title": "Goldmines",
   "language": "Hindi",
-  "url": "https://mumt04.tangotv.in/m18aqlK4GOLDMINES/index.m3u8",
   "page": "https://bhoomtv.org/live/goldmines/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GOLDMINES/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
+  "option": "Goldmines - Stream 1",
+  "art": "goldmines",
+  "post": "12096",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fstreams.tangotv.in%2FGOLDMINES%2FORIGIN%2Findex.m3u8&id=12096&type=mp4"
  },
  {
   "title": "Colors TV HD",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-colors/",
-  "num": "1",
   "option": "Colors HD",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "colors",
+  "post": "24886",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "player": "https://b4uplay.com/api/vizha/play.php?id=144"
  },
  {
   "title": "Sony Pal",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-dhamaka/",
-  "num": "8",
   "option": "Sony Pal",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sonypal",
+  "post": "28005",
+  "type": "movie",
+  "feeds": [
+   "7"
+  ],
+  "player": "https://bhoomsports.online/sliv/play.php?pid=1000196514"
  },
  {
   "title": "Sony Entertainment Television (SET) HD",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-dhamaka/",
-  "num": "2",
   "option": "Sony TV HD",
-  "logo": "https://dtil.tmsimg.com/assets/s159096_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
+  "art": "sonyentertainmenttelevision",
+  "post": "28005",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://bhoomsports.online/sliv/play.php?pid=1000196515"
  },
  {
   "title": "Colors Rishtey",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-colors/",
-  "num": "14",
   "option": "Colors Rishtey USA",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "colorsrishtey",
+  "post": "24886",
+  "type": "movie",
+  "feeds": [
+   "14",
+   "15",
+   "16",
+   "17",
+   "18"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fmanatv.akamaized.net%2F090823%2Fsmil%3Aristheyamerica.smil%2Fchunklist.m3u8&id=24886&type=mp4"
  },
  {
   "title": "Sony MAX HD",
   "language": "Hindi",
-  "url": "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8",
   "page": "https://bhoomtv.org/live/bollywood-dhamaka/",
-  "num": "3",
   "option": "Sony Max HD",
-  "logo": "https://dtil.tmsimg.com/assets/s157590_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
+  "art": "sonymax",
+  "post": "28005",
+  "type": "movie",
+  "feeds": [
+   "2",
+   "4"
+  ],
+  "player": "https://bhoomsports.online/sliv/play.php?pid=1000198052"
  },
  {
   "title": "Sony MAX",
   "language": "Hindi",
-  "url": "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8",
   "page": "https://bhoomtv.org/live/bollywood-dhamaka/",
-  "num": "5",
   "option": "Sony Max",
-  "logo": "https://dtil.tmsimg.com/assets/s157590_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
+  "art": "sonymax",
+  "post": "28005",
+  "type": "movie",
+  "feeds": [
+   "4",
+   "2"
+  ],
+  "player": "https://bhoomsports.online/sliv/play.php?pid=1000196518"
  },
  {
   "title": "Zee Cinema HD",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-cinema/",
-  "num": "1",
   "option": "Zee Cinema HD",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "zeecinema",
+  "post": "24839",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=9"
  },
  {
   "title": "Colors Cineplex HD",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-colors/",
-  "num": "10",
   "option": "Colors Cineplex HD",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_CINEPLEX/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
+  "art": "colorscineplex",
+  "post": "24886",
+  "type": "movie",
+  "feeds": [
+   "10",
+   "11",
+   "12",
+   "13"
+  ],
+  "player": "https://b4uplay.com/api/vizha/play.php?id=1477"
  },
  {
   "title": "Star Bharat HD",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-plus/",
-  "num": "14",
   "option": "Star Bharat HD USA",
-  "logo": "https://i.imgur.com/Q8ajPij.png",
-  "source": "BhoomTV"
+  "art": "starbharat",
+  "post": "24752",
+  "type": "movie",
+  "feeds": [
+   "14",
+   "15",
+   "16"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fyupp-music.keralive.workers.dev%2Fv1%2Fmaster%2Fa0d007312bfd99c47f76b77ae26b1ccdaae76cb1%2Fstarbharatus_us_https%2Findex.m3u8&id=24752&type=mp4"
  },
  {
   "title": "&TV HD",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-plus/",
-  "num": "6",
   "option": "And TV HD",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "andtv",
+  "post": "24752",
+  "type": "movie",
+  "feeds": [
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=3"
  },
  {
   "title": "&TV",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-plus/",
-  "num": "9",
   "option": "And TV SD",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "andtv",
+  "post": "24752",
+  "type": "movie",
+  "feeds": [
+   "9",
+   "6",
+   "7",
+   "8"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fda86m1sqpm3o0.cloudfront.net%2F28072023%2Fsmil%3Aandtvsd.smil%2Fplaylist.m3u8&id=24752&type=mp4"
  },
  {
   "title": "Zee Anmol",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-plus/",
-  "num": "10",
   "option": "Anmol TV",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "zeeanmol",
+  "post": "24752",
+  "type": "movie",
+  "feeds": [
+   "10"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=4"
  },
  {
   "title": "Sony Wah",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-dhamaka/",
-  "num": "7",
   "option": "Sony Wah",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sonywah",
+  "post": "28005",
+  "type": "movie",
+  "feeds": [
+   "6"
+  ],
+  "player": "https://bhoomsports.online/sliv/play.php?pid=1000196519"
  },
  {
   "title": "Colors Cineplex Superhits",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-colors/",
-  "num": "19",
   "option": "Colors Cineplex Superhits",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "colorscineplexsuperhits",
+  "post": "24886",
+  "type": "movie",
+  "feeds": [
+   "19"
+  ],
+  "player": "https://b4uplay.com/api/vizha/play.php?id=1450"
  },
  {
   "title": "B4U Kadak",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/b4u-kadak/",
-  "num": "",
-  "option": "",
-  "logo": "https://dtil.tmsimg.com/assets/s142695_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
- },
- {
-  "language": "Hindi",
-  "title": "B4U Kadak HD",
-  "number": 1,
-  "height": 1080,
-  "url": "https://amg01408-amg01408c6-amgplt0747.playout.now3.amagi.tv/b4ua001/playlist.m3u8",
-  "logo": "https://dtil.tmsimg.com/assets/s142695_ld_h15_aa.png?lock=720x540",
-  "source": "Existing"
+  "option": "B4U Kadak - Stream 1",
+  "art": "b4ukadak",
+  "post": "949",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fstreams.tangotv.in%2FB4UKADAK%2FORIGIN%2Findex.m3u8&id=949&type=mp4"
  },
  {
   "title": "B4U Movies",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/b4u-movies/",
-  "num": "",
-  "option": "",
-  "logo": "https://i.imgur.com/M9kMFJl.png",
-  "source": "BhoomTV"
- },
- {
-  "language": "Hindi",
-  "title": "B4U Movies HD",
-  "number": 1,
-  "height": 1080,
-  "url": "https://amg01408-amg01408c7-amgplt0747.playout.now3.amagi.tv/b4umo001/playlist.m3u8",
-  "logo": "https://i.imgur.com/M9kMFJl.png",
-  "source": "Existing"
+  "option": "B4U Movies - Stream 1",
+  "art": "b4umovies",
+  "post": "554",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ]
  },
  {
   "title": "Goldmines Bollywood",
   "language": "Hindi",
-  "url": "https://samitaorigin.tangotv.in/GOLDMINESBOLLYWOOD/SAMITAORIGIN/index.m3u8",
   "page": "https://bhoomtv.org/live/goldmines-bollywood/",
-  "num": "",
-  "option": "",
-  "logo": "https://i.imgur.com/6mNQ9mM.png",
-  "source": "BhoomTV"
+  "option": "Goldmines Bollywood",
+  "art": "goldminesbollywood",
+  "post": "24251",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fstreams.tangotv.in%2FGOLDMINESBOLLYWOOD%2FORIGIN%2Findex.m3u8&id=24251&type=mp4"
  },
  {
   "title": "Goldmines Movies",
   "language": "Hindi",
-  "url": "https://streams.tangotv.in/GOLDMINEMOVIES/ORIGIN/index.m3u8",
   "page": "https://bhoomtv.org/live/goldmines-movies/",
-  "num": "",
-  "option": "",
-  "logo": "https://dtil.tmsimg.com/assets/s142881_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
+  "option": "Goldmines Movies - Stream 1",
+  "art": "goldminesmovies",
+  "post": "15125",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fstreams.tangotv.in%2FGOLDMINEMOVIES%2FORIGIN%2Findex.m3u8&id=15125&type=mp4"
  },
  {
   "title": "Zee Anmol Cinema",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-cinema/",
-  "num": "8",
   "option": "Anmol Cinema",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "zeeanmolcinema",
+  "post": "24839",
+  "type": "movie",
+  "feeds": [
+   "6"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=11"
  },
  {
   "title": "Zee Bollywood",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-cinema/",
-  "num": "7",
   "option": "Zee Bollywood",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "zeebollywood",
+  "post": "24839",
+  "type": "movie",
+  "feeds": [
+   "5"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=6"
  },
  {
   "title": "Zee Action",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-cinema/",
-  "num": "5",
   "option": "Zee Action",
-  "logo": "https://dtil.tmsimg.com/assets/GNLZZGG0022K5ZV.png?lock=720x540",
-  "source": "BhoomTV"
+  "art": "zeeaction",
+  "post": "24839",
+  "type": "movie",
+  "feeds": [
+   "3"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=7"
  },
  {
   "title": "Zee Classic",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-cinema/",
-  "num": "6",
   "option": "Zee Classic",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "zeeclassic",
+  "post": "24839",
+  "type": "movie",
+  "feeds": [
+   "4"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=8"
  },
  {
   "title": "Sony MAX 2",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-dhamaka/",
-  "num": "6",
   "option": "Sony Max 2",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sonymax2",
+  "post": "28005",
+  "type": "movie",
+  "feeds": [
+   "5"
+  ],
+  "player": "https://bhoomsports.online/sliv/play.php?pid=1000196522"
  },
  {
   "title": "Shemaroo TV",
   "language": "Hindi",
-  "url": "https://mumt06.tangotv.in/qYyB8fXVSHEMAROOTV/index.m3u8",
   "page": "https://bhoomtv.org/live/shemaroo-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHEMAROO_TV/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
- },
- {
-  "language": "Hindi",
-  "title": "Shemaroo TV HD",
-  "number": 1,
-  "height": 720,
-  "url": "https://airtelapp.shemaroo.com/shemarootv/smil:shemarootvadp.smil/playlist.m3u8",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHEMAROO_TV/images/LOGO_HD/image.png",
-  "source": "Existing"
+  "option": "Shemaroo TV - Stream 1",
+  "art": "shemarootv",
+  "post": "2092",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fairtelapp.shemaroo.com%2Fshemarootv%2Fsmil%3Ashemarootvadp.smil%2Fplaylist.m3u8&id=2092&type=mp4"
  },
  {
   "title": "Shemaroo Umang",
   "language": "Hindi",
-  "url": "https://mumt04.tangotv.in/m18aqlK4SHEMAROOUMANG/index.m3u8",
   "page": "https://bhoomtv.org/live/shemaroo-umang/",
-  "num": "",
-  "option": "",
-  "logo": "https://dtil.tmsimg.com/assets/s143779_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
- },
- {
-  "language": "Hindi",
-  "title": "Shemaroo Umang HD",
-  "number": 1,
-  "height": 720,
-  "url": "https://airtelapp.shemaroo.com/shemarooumang/smil:shemarooumangadp.smil/playlist.m3u8",
-  "logo": "https://dtil.tmsimg.com/assets/s143779_ld_h15_aa.png?lock=720x540",
-  "source": "Existing"
+  "option": "Shemaroo Umang - Stream 1",
+  "art": "shemarooumang",
+  "post": "10888",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fairtelapp.shemaroo.com%2Fshemarooumang%2Fsmil%3Ashemarooumangadp.smil%2Fplaylist.m3u8&id=10888&type=mp4"
  },
  {
   "title": "Dangal 2",
   "language": "Hindi",
-  "url": "https://live-dangal2.akamaized.net/liveabr/playlist.m3u8",
   "page": "https://bhoomtv.org/live/dangal-2/",
-  "num": "",
-  "option": "",
-  "logo": "https://i.imgur.com/BEr1r7L.png",
-  "source": "BhoomTV"
- },
- {
-  "language": "Hindi",
-  "title": "Dangal 2 HD",
-  "number": 1,
-  "height": 720,
-  "url": "https://live-dangal2.akamaized.net/liveabr/playlist.m3u8",
-  "logo": "https://i.imgur.com/BEr1r7L.png",
-  "source": "Existing"
+  "option": "Dangal 2 - Stream 1",
+  "art": "dangal2",
+  "post": "14425",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Flive-dangal2.akamaized.net%2Fliveabr%2Fplaylist.m3u8&id=14425&type=mp4"
  },
  {
   "title": "Big Magic",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/big-magic/",
-  "num": "",
-  "option": "",
-  "logo": "https://dtil.tmsimg.com/assets/GNLZZGG002YJ850.png?lock=720x540",
-  "source": "BhoomTV"
+  "option": "Big Magic",
+  "art": "bigmagic",
+  "post": "23668",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=12"
  },
  {
   "title": "DD National",
   "language": "Hindi",
-  "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/40492a64c1db4a1385ba1a397d357d3a/index.m3u8",
   "page": "https://bhoomtv.org/live/dd-national/",
-  "num": "",
-  "option": "",
-  "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/DD%20National.png",
-  "source": "BhoomTV"
- },
- {
-  "language": "Hindi",
-  "title": "DD National HD",
-  "number": 1,
-  "height": 1080,
-  "url": "https://fta.ektv.in/live/15/master.m3u8",
-  "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/DD%20National.png",
-  "source": "Existing"
+  "option": "DD National - Stream 1",
+  "art": "ddnational",
+  "post": "570",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fd3qs3d2rkhfqrt.cloudfront.net%2Fout%2Fv1%2F40492a64c1db4a1385ba1a397d357d3a%2Findex.m3u8&id=570&type=mp4"
  },
  {
   "title": "Manoranjan TV",
   "language": "Hindi",
-  "url": "https://streams.tangotv.in/MANORANJANTV/ORIGIN/index.m3u8",
   "page": "https://bhoomtv.org/live/manoranjan-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_MANORANJAN_TV/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
- },
- {
-  "language": "Hindi",
-  "title": "Manoranjan TV HD",
-  "number": 1,
-  "height": 720,
-  "url": "https://cdn.pishow.tv/ott/live/1013/master.m3u8",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_MANORANJAN_TV/images/LOGO_HD/image.png",
-  "source": "Existing"
+  "option": "Manoranjan TV - Stream 1",
+  "art": "manoranjantv",
+  "post": "22125",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fstreams.tangotv.in%2FMANORANJANTV%2FORIGIN%2Findex.m3u8&id=22125&type=mp4"
  },
  {
   "title": "MTV India",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/mtv-india/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
- },
- {
-  "title": "MTV India HD",
-  "language": "Hindi",
-  "url": "",
-  "page": "https://bhoomtv.org/live/mtv-hd/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "MTV India",
+  "art": "mtvindia",
+  "post": "26781",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fyupp-music.keralive.workers.dev%2Fout%2Fv1%2Fa797c00cba954265ba781f92a57e2cf5%2Findex.m3u8&id=26781&type=mp4"
  },
  {
   "title": "Asianet HD",
   "language": "Malayalam",
-  "url": "https://as-net.keralive.workers.dev/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/asianet_us_https/index.m3u8",
   "page": "https://bhoomtv.org/live/mollywood-tv/",
-  "num": "1",
   "option": "Asianet HD",
-  "logo": "https://i.imgur.com/Wv7MOzg.png",
-  "source": "BhoomTV"
+  "art": "asianet",
+  "post": "21030",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fda86m1sqpm3o0.cloudfront.net%2F28072023%2Fsmil%3Astarasianet.smil%2Fplaylist.m3u8&id=21030&type=mp4"
  },
  {
   "title": "Asianet",
   "language": "Malayalam",
-  "url": "",
   "page": "https://bhoomtv.org/live/mollywood-tv/",
-  "num": "5",
   "option": "Asianet SD",
-  "logo": "https://i.imgur.com/Wv7MOzg.png",
-  "source": "BhoomTV"
+  "art": "asianet",
+  "post": "21030",
+  "type": "movie",
+  "feeds": [
+   "5",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "player": "https://b4uplay.com/api/vizha/play.php?id=1118"
  },
  {
   "title": "Flowers TV",
   "language": "Malayalam",
-  "url": "",
   "page": "https://bhoomtv.org/live/flowers-tv/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Flowers TV",
+  "art": "flowerstv",
+  "post": "96",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://b4uplay.com/api/vizha/play.php?id=634"
  },
  {
   "title": "Asianet Movies",
   "language": "Malayalam",
-  "url": "",
   "page": "https://bhoomtv.org/live/mollywood-tv/",
-  "num": "7",
   "option": "Asianet Movies SD",
-  "logo": "https://i.imgur.com/cps67hs.png",
-  "source": "BhoomTV"
+  "art": "asianetmovies",
+  "post": "21030",
+  "type": "movie",
+  "feeds": [
+   "7",
+   "8",
+   "9"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fda86m1sqpm3o0.cloudfront.net%2F28072023%2Fsmil%3Aasianetmovies.smil%2Fplaylist.m3u8&id=21030&type=mp4"
  },
  {
   "title": "Asianet Movies HD",
   "language": "Malayalam",
-  "url": "https://as-net.keralive.workers.dev/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/asianetmovies_live_https/index.m3u8",
   "page": "https://bhoomtv.org/live/mollywood-tv/",
-  "num": "8",
   "option": "Asianet Movies HD",
-  "logo": "https://i.imgur.com/cps67hs.png",
-  "source": "BhoomTV"
+  "art": "asianetmovies",
+  "post": "21030",
+  "type": "movie",
+  "feeds": [
+   "8",
+   "9",
+   "7"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fbhoomtv.keralive.workers.dev%2Fv1%2Fmaster%2Fa0d007312bfd99c47f76b77ae26b1ccdaae76cb1%2Fasianetmovies_live_https%2Findex.m3u8&id=21030&type=mp4"
  },
  {
   "title": "Surya TV HD",
   "language": "Malayalam",
-  "url": "https://d3dt6rg724ecr3.cloudfront.net/SuryaTv/SuryaTV-HDR10-IN-index.m3u8",
   "page": "https://bhoomtv.org/live/mollywood-plus/",
-  "num": "1",
   "option": "Surya TV HD",
-  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Surya_HD.png",
-  "source": "BhoomTV"
+  "art": "sunsurya",
+  "post": "24741",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "3"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=SURYA_TV_HD"
  },
  {
   "title": "Surya TV",
   "language": "Malayalam",
-  "url": "",
   "page": "https://bhoomtv.org/live/mollywood-plus/",
-  "num": "3",
   "option": "Surya TV",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sunsurya",
+  "post": "24741",
+  "type": "movie",
+  "feeds": [
+   "3",
+   "1"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=SURYA_TV"
  },
  {
   "title": "Mazhavil Manorama",
   "language": "Malayalam",
-  "url": "https://mmtv-vglivessai.akamaized.net/v1/master/673630b269b766886555eebfddd4f27f3de3ab50/f8a0827f-030f-4a0d-b7e5-338996c09a5b/index.m3u8",
   "page": "https://bhoomtv.org/live/mazhavil-manorama-sd/",
-  "num": "",
-  "option": "",
-  "logo": "https://i.imgur.com/fjgzW20.png",
-  "source": "BhoomTV"
+  "option": "Mazhavil M - Stream 1",
+  "art": "mazhavilmanorama",
+  "post": "60",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fyuppmedtaorire.akamaized.net%2Fv1%2Fmaster%2Fa0d007312bfd99c47f76b77ae26b1ccdaae76cb1%2Fmazhavilmanorama_nim_https%2F050522%2Fmazhavilmanorama%2Fplaylist.m3u8&id=60&type=mp4"
  },
  {
   "title": "Mazhavil Manorama HD",
   "language": "Malayalam",
-  "url": "https://ddozob4sbfsmt.cloudfront.net/out/v1/51aaeddf56854312add90dfa8df07e39/index.m3u8",
   "page": "https://bhoomtv.org/live/mazhavil-hd/",
-  "num": "",
-  "option": "",
-  "logo": "https://i.imgur.com/fjgzW20.png",
-  "source": "BhoomTV"
+  "option": "Mazhavil M HD - Stream 1",
+  "art": "mazhavilmanorama",
+  "post": "68",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fddozob4sbfsmt.cloudfront.net%2Fout%2Fv1%2F51aaeddf56854312add90dfa8df07e39%2Findex.m3u8&id=68&type=mp4"
  },
  {
   "title": "Zee Keralam HD",
   "language": "Malayalam",
-  "url": "",
   "page": "https://bhoomtv.org/live/keralam-hd/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Keralam HD",
+  "art": "zeekeralam",
+  "post": "28217",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=1"
  },
  {
   "title": "Surya Movies",
   "language": "Malayalam",
-  "url": "https://nxliv.com/snxt/proxy.php?url=https://livestream.sunnxt.com/e3b12a222dd341d8b64e2d2ec3432d31/SuryaMovies_IN_index.mpd",
   "page": "https://bhoomtv.org/live/mollywood-plus/",
-  "num": "4",
   "option": "Surya Movies",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sunsuryamovies",
+  "post": "24741",
+  "type": "movie",
+  "feeds": [
+   "4"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=SURYA_MOVIES"
  },
  {
   "title": "Asianet Plus",
   "language": "Malayalam",
-  "url": "",
   "page": "https://bhoomtv.org/live/mollywood-tv/",
-  "num": "10",
   "option": "Asianet Plus",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "asianetplus",
+  "post": "21030",
+  "type": "movie",
+  "feeds": [
+   "10",
+   "11",
+   "12"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fbhoomtv.keralive.workers.dev%2Fv1%2Fmaster%2Fa0d007312bfd99c47f76b77ae26b1ccdaae76cb1%2Fasianetplus_live_https%2Findex.m3u8&id=21030&type=mp4"
  },
  {
   "title": "Kairali TV",
   "language": "Malayalam",
-  "url": "https://streams.tangotv.in/KAIRALI/ORIGIN/index.m3u8",
   "page": "https://bhoomtv.org/live/kairali-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/6e/Kairali_TV.svg/500px-Kairali_TV.svg.png",
-  "source": "BhoomTV"
+  "option": "Kairali TV - Stream 1",
+  "art": "kairalitv",
+  "post": "257",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fstreams.tangotv.in%2FKAIRALI%2FORIGIN%2Findex.m3u8&id=257&type=mp4"
  },
  {
   "title": "Surya Comedy",
   "language": "Malayalam",
-  "url": "https://nxliv.com/sunxt/livestream.sunnxt.com/6505e922bf164423ad122f404747356a/SuryaComedyB_IN_index.mpd",
   "page": "https://bhoomtv.org/live/mollywood-plus/",
-  "num": "5",
   "option": "Surya Comedy",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sunsuryacomedy",
+  "post": "24741",
+  "type": "movie",
+  "feeds": [
+   "5"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=SURYA_COMEDY"
  },
  {
   "title": "Kairali We",
   "language": "Malayalam",
-  "url": "https://mumt01.tangotv.in/O5aw8Zn3WETV/index.m3u8",
   "page": "https://bhoomtv.org/live/kairali-we/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_KAIRALI_WE/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
+  "option": "Kairali We - Stream 1",
+  "art": "kairaliwe",
+  "post": "79",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fstreams.tangotv.in%2FWETV%2FORIGIN%2Findex.m3u8&id=79&type=mp4"
  },
  {
   "title": "Amrita TV",
   "language": "Malayalam",
-  "url": "https://ddash74r36xqp.cloudfront.net/master.m3u8",
   "page": "https://bhoomtv.org/live/amrita-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://i.imgur.com/WdSjlPl.png",
-  "source": "BhoomTV"
- },
- {
-  "language": "Malayalam",
-  "title": "Amrita TV HD",
-  "number": 1,
-  "height": 720,
-  "url": "https://ddash74r36xqp.cloudfront.net/master.m3u8",
-  "logo": "https://i.imgur.com/WdSjlPl.png",
-  "source": "Existing"
+  "option": "Amrita TV - Stream 1",
+  "art": "amritatv",
+  "post": "78",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fddash74r36xqp.cloudfront.net%2Fmaster.m3u8&id=78&type=mp4"
  },
  {
   "title": "Kaumudy TV",
   "language": "Malayalam",
-  "url": "",
   "page": "https://bhoomtv.org/live/kaumudy-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://dtil.tmsimg.com/assets/s143259_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
+  "option": "Kaumudy TV",
+  "art": "kaumudytv",
+  "post": "58",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Foqgdrkxby4rm-hls-live.5centscdn.com%2Fkaumudytv%2Flive.stream%2Fchunks.m3u8&id=58&type=mp4"
  },
  {
   "title": "DD Malayalam",
   "language": "Malayalam",
-  "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/c313674ffced4c9a90f1bba436df2b9b/index.m3u8",
   "page": "https://bhoomtv.org/live/dd-malayalam/",
-  "num": "",
-  "option": "",
-  "logo": "https://i.postimg.cc/BZjmjJJs/DD-Malayalam.png",
-  "source": "BhoomTV"
+  "option": "DD Malayalam - Stream 1",
+  "art": "ddmalayalam",
+  "post": "452",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fd2lk5u59tns74c.cloudfront.net%2Fout%2Fv1%2Fc313674ffced4c9a90f1bba436df2b9b%2Findex.m3u8&id=452&type=mp4"
  },
  {
   "title": "Kochu TV",
   "language": "Malayalam",
-  "url": "",
   "page": "https://bhoomtv.org/live/mollywood-plus/",
-  "num": "7",
   "option": "Kochu TV",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "kochutv",
+  "post": "24741",
+  "type": "movie",
+  "feeds": [
+   "7"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=KOCHU_TV"
  },
  {
   "title": "Kappa TV",
   "language": "Malayalam",
-  "url": "https://cdn.pishow.tv/ott/live/1123/master.m3u8",
   "page": "https://bhoomtv.org/live/kappa-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Kappa_TV.png",
-  "source": "BhoomTV"
+  "option": "Kappa TV - Stream 1",
+  "art": "kappatv",
+  "post": "253",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fd1msejlow1t3l4.cloudfront.net%2Ffta%2Fkappatv%2Fplaylist.m3u8%3Fhdnts%3Dst%3D1735898689%7Eexp%3D1835898688%7Eacl%3D%2A%7Ehmac%3Df5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b&id=253&type=mp4"
  },
  {
   "title": "Surya Music",
   "language": "Malayalam",
-  "url": "",
   "page": "https://bhoomtv.org/live/mollywood-plus/",
-  "num": "6",
   "option": "Surya Music",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sunsuryamusic",
+  "post": "24741",
+  "type": "movie",
+  "feeds": [
+   "6"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=SURYA_MUSIC"
  },
  {
   "title": "Safari TV",
   "language": "Malayalam",
-  "url": "https://mumt04.tangotv.in/m18aqlK4SAFARITV/index.m3u8",
   "page": "https://bhoomtv.org/live/safari-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SAFARI_TV/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
+  "option": "Safari TV - Stream 1",
+  "art": "safaritv",
+  "post": "62",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fda86m1sqpm3o0.cloudfront.net%2F120723%2Fsmil%3Asafaritv1.smil%2Findex.m3u8&id=62&type=mp4"
  },
  {
   "title": "Jeevan TV",
   "language": "Malayalam",
-  "url": "https://cdn.pishow.tv/ott/live/1467/master.m3u8",
   "page": "https://bhoomtv.org/live/jeevan-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Jeevan_TV.png",
-  "source": "BhoomTV"
+  "option": "Jeevan TV - Stream 1",
+  "art": "jeevantv",
+  "post": "76",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ]
  },
  {
   "title": "Kerala Vision",
   "language": "Malayalam",
-  "url": "https://samitaorigin.tangotv.in/KERALAVISION/SAMITAORIGIN/index.m3u8",
   "page": "https://bhoomtv.org/live/kerala-vision-st/",
-  "num": "",
-  "option": "",
-  "logo": "https://i.imgur.com/SWNjyyp.png",
-  "source": "BhoomTV"
+  "option": "Kerala Vision - Stream 1",
+  "art": "keralavision",
+  "post": "364",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://colorsportscreen.com/freetv/play.php?c=6048f319b391"
  },
  {
   "title": "Raj Musix Malayalam",
   "language": "Malayalam",
-  "url": "https://mumt04.tangotv.in/m18aqlK4RAJMUSIXMALAYALAM/index.m3u8",
   "page": "https://bhoomtv.org/live/raj-music-malayalam/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_MUSIX_MALAYALAM/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
+  "option": "Raj Music - Stream 1",
+  "art": "rajmusixmalayalam",
+  "post": "75",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://colorsportscreen.com/freetv/play.php?c=743e3ee3b8c3"
  },
  {
   "title": "KITE Victers",
   "language": "Malayalam",
-  "url": "https://932y4x26ljv8-hls-live.5centscdn.com/victers/tv.stream/playlist.m3u8",
   "page": "https://bhoomtv.org/live/victers-channel/",
-  "num": "",
-  "option": "",
-  "logo": "https://i.imgur.com/kj4OEsb.png",
-  "source": "BhoomTV"
- },
- {
-  "language": "Malayalam",
-  "title": "KITE Victers HD",
-  "number": 1,
-  "height": 720,
-  "url": "https://932y4x26ljv8-hls-live.5centscdn.com/victers/tv.stream/playlist.m3u8",
-  "logo": "https://i.imgur.com/kj4OEsb.png",
-  "source": "Existing"
- },
- {
-  "title": "Discovery Channel HD",
-  "language": "Malayalam",
-  "url": "",
-  "page": "https://bhoomtv.org/live/discovery-hd-malayalam/",
-  "num": "",
-  "option": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",
-  "source": "BhoomTV"
+  "option": "Victers Channel",
+  "art": "kitevicters",
+  "post": "455",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2F932y4x26ljv8-hls-live.5centscdn.com%2Fvicters%2Ftv.stream%2Fplaylist.m3u8&id=455&type=mp4"
  },
  {
   "title": "Pogo",
   "language": "Malayalam",
-  "url": "",
-  "logo": "",
-  "source": "BhoomTV",
-  "page": "https://bhoomtv.org/live/pogo/"
+  "page": "https://bhoomtv.org/live/pogo/",
+  "option": "Pogo - Multi Audio",
+  "art": "pogo",
+  "post": "28370",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://b4uplay.com/api/discovery/play.php?id=pogo"
  },
  {
+  "title": "Sony YAY!",
   "language": "Malayalam",
-  "title": "Sony YAY! HD",
-  "number": 1,
-  "height": 1080,
-  "url": "https://r2.amml.in/sony-yay/live.m3u8",
-  "logo": "https://dtil.tmsimg.com/assets/s159100_ld_h15_aa.png?lock=720x540",
-  "source": "Existing"
+  "page": "https://bhoomtv.org/live/bollywood-dhamaka/",
+  "option": "Sony YAY",
+  "art": "sonyyay",
+  "post": "28005",
+  "type": "movie",
+  "feeds": [
+   "12"
+  ],
+  "player": "https://bhoomsports.online/sliv/play.php?pid=1000196516"
  },
  {
   "title": "Sun TV HD",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/kollywood-plus/",
-  "num": "1",
   "option": "Sun TV HD",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "suntv",
+  "post": "24739",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=SUNTV_HD"
  },
  {
   "title": "Sun TV",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/kollywood-plus/",
-  "num": "2",
   "option": "Sun TV",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "suntv",
+  "post": "24739",
+  "type": "movie",
+  "feeds": [
+   "2",
+   "1"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=SUN_TV"
  },
  {
   "title": "STAR Vijay",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/kollywood-tv/",
-  "num": "1",
   "option": "Star Vijay UK",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "starvijay",
+  "post": "21501",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fbhoomtv.keralive.workers.dev%2Fv1%2Fmaster%2Fa0d007312bfd99c47f76b77ae26b1ccdaae76cb1%2Fstarvijay_live_https%2Findex.m3u8&id=21501&type=mp4"
  },
  {
   "title": "Zee Tamil HD",
   "language": "Tamil",
-  "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:zeetamil1.smil/playlist.m3u8",
   "page": "https://bhoomtv.org/live/kollywood-tv/",
-  "num": "2",
   "option": "Zee Tamil HD - Stream 1",
-  "logo": "https://dtil.tmsimg.com/assets/GNLZZGG00233WCL.png?lock=720x540",
-  "source": "BhoomTV"
+  "art": "zeetamil",
+  "post": "21501",
+  "type": "movie",
+  "feeds": [
+   "2",
+   "3",
+   "4"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fda86m1sqpm3o0.cloudfront.net%2F230822%2Fzeetamil1.smil%2Fplaylist.m3u8&id=21501&type=mp4"
  },
  {
   "title": "KTV HD",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/kollywood-plus/",
-  "num": "5",
   "option": "KTV HD",
-  "logo": "https://i.imgur.com/IA8Srft.jpg",
-  "source": "BhoomTV"
+  "art": "ktv",
+  "post": "24739",
+  "type": "movie",
+  "feeds": [
+   "5",
+   "6"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=KTV_HD"
  },
  {
   "title": "KTV",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/kollywood-plus/",
-  "num": "6",
   "option": "KTV",
-  "logo": "https://i.imgur.com/IA8Srft.jpg",
-  "source": "BhoomTV"
+  "art": "ktv",
+  "post": "24739",
+  "type": "movie",
+  "feeds": [
+   "6",
+   "5"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=KTV"
  },
  {
   "title": "Kalaignar TV",
   "language": "Tamil",
-  "url": "https://segment.yuppcdn.net/240122/kalaignartv/playlist.m3u8",
   "page": "https://bhoomtv.org/live/kalaignar-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/Kalaignar%20TV.png",
-  "source": "BhoomTV"
+  "option": "Kalaignar TV - Stream 1",
+  "art": "kalaignartv",
+  "post": "159",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fsegment.yuppcdn.net%2F240122%2Fkalaignartv%2Fplaylist.m3u8&id=159&type=mp4"
  },
  {
   "title": "Colors Tamil HD",
   "language": "Tamil",
-  "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorstamilhd11.smil/playlist.m3u8",
   "page": "https://bhoomtv.org/live/colors-tamil-hd/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_TAMIL/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
+  "option": "Colors Tamil HD - Stream 1",
+  "art": "colorstamil",
+  "post": "1038",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fda86m1sqpm3o0.cloudfront.net%2F28072023%2Fsmil%3Acolorstamilhd11.smil%2Fchunklist.m3u8&id=1038&type=mp4"
  },
  {
   "title": "Adithya TV",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/kollywood-plus/",
-  "num": "8",
   "option": "Adithya TV",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "adithyatv",
+  "post": "24739",
+  "type": "movie",
+  "feeds": [
+   "8"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=ADITHYA_TV"
  },
  {
   "title": "Jaya TV HD",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/jaya-tv-hd/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Jaya TV HD",
+  "art": "jayatv",
+  "post": "169",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ]
  },
  {
   "title": "Murasu TV",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/murasu/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Murasu - Stream 1",
+  "art": "murasutv",
+  "post": "166",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fsegment.yuppcdn.net%2F050522%2Fmurasu%2Fplaylist.m3u8&id=166&type=mp4"
  },
  {
   "title": "J Movies",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/jaya-movie/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Jaya Movie",
+  "art": "jayamovie",
+  "post": "172",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ]
  },
  {
   "title": "Polimer TV",
   "language": "Tamil",
-  "url": "https://mumt04.tangotv.in/m18aqlK4POLIMERTV/index.m3u8",
   "page": "https://bhoomtv.org/live/polimer-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://dtil.tmsimg.com/assets/s143665_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
- },
- {
-  "language": "Tamil",
-  "title": "Polimer TV HD",
-  "number": 1,
-  "height": 720,
-  "url": "https://cdn.pishow.tv/ott/live/1241/master.m3u8",
-  "logo": "https://dtil.tmsimg.com/assets/s143665_ld_h15_aa.png?lock=720x540",
-  "source": "Existing"
+  "option": "Polimer TV - Stream 1",
+  "art": "polimertv",
+  "post": "139",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fyupp-tv.keralive.workers.dev%2F120723%2Fsmil%3Apolimertv1.smil%2Fplaylist.m3u8&id=139&type=mp4"
  },
  {
   "title": "Raj TV",
   "language": "Tamil",
-  "url": "https://livestream.rajtv.tv/hlslive/Admin/px08241087/live/RAJTV/master_1.m3u8",
   "page": "https://bhoomtv.org/live/raj-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_TV/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
- },
- {
-  "language": "Tamil",
-  "title": "Raj TV HD",
-  "number": 1,
-  "height": 1080,
-  "url": "https://livestream.rajtv.tv/hlslive/Admin/px08241087/live/RAJTV/master_1.m3u8",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_TV/images/LOGO_HD/image.png",
-  "source": "Existing"
+  "option": "Raj TV",
+  "art": "rajtv",
+  "post": "199",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fproxy.b4uplay.com%2Fhttp%3A%2F%2Flivestream.rajtv.tv%2Fhlslive%2FAdmin%2Fpx08241087%2Flive%2FRAJTV%2Fmaster_1.m3u8&id=199&type=mp4"
  },
  {
   "title": "Sun Life",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/kollywood-plus/",
-  "num": "7",
   "option": "Sun Life",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sunlife",
+  "post": "24739",
+  "type": "movie",
+  "feeds": [
+   "7"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=SUN_LIFE"
  },
  {
   "title": "Sirippoli TV",
   "language": "Tamil",
-  "url": "https://segment.yuppcdn.net/240122/siripoli/playlist.m3u8",
   "page": "https://bhoomtv.org/live/sirippoli-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://dtil.tmsimg.com/assets/s143791_ld_h9_aa.png?lock=720x540",
-  "source": "BhoomTV"
+  "option": "Sirippoli TV - Stream 1",
+  "art": "sirippolitv",
+  "post": "160",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fyuppmedtaorire.akamaized.net%2Fv1%2Fmaster%2Fa0d007312bfd99c47f76b77ae26b1ccdaae76cb1%2Fsiripoli_nim_https%2F240122%2Fsiripoli%2Fplaylist.m3u8&id=160&type=mp4"
  },
  {
   "title": "Puthuyugam TV",
   "language": "Tamil",
-  "url": "https://mumt04.tangotv.in/m18aqlK4PUTHUYUGAMTV/index.m3u8",
   "page": "https://bhoomtv.org/live/puthuyugam-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://dtil.tmsimg.com/assets/s143693_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
+  "option": "Puthuyugam TV - Stream 1",
+  "art": "puthuyugamtv",
+  "post": "193",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fda86m1sqpm3o0.cloudfront.net%2F260723%2Fsmil%3Aputhuyugam1.smil%2Fplaylist.m3u8&id=193&type=mp4"
  },
  {
   "title": "Raj Digital Plus",
   "language": "Tamil",
-  "url": "https://livestream.rajtv.tv/hlslive/Admin/px08241087/live/RajTV_Digital_plus/master_1.m3u8",
   "page": "https://bhoomtv.org/live/raj-digital-plus/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_DIGITAL_PLUS/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
- },
- {
-  "language": "Tamil",
-  "title": "Raj Digital Plus HD",
-  "number": 1,
-  "height": 1080,
-  "url": "https://livestream.rajtv.tv/hlslive/Admin/px08241087/live/RajTV_Digital_plus/master_1.m3u8",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_DIGITAL_PLUS/images/LOGO_HD/image.png",
-  "source": "Existing"
+  "option": "Raj Digital Plus",
+  "art": "rajdigitalplus",
+  "post": "201",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fproxy.b4uplay.com%2Fhttp%3A%2F%2Flivestream.rajtv.tv%2Fhlslive%2FAdmin%2Fpx08241087%2Flive%2FRajTV_Digital_plus%2Fmaster_1.m3u8&id=201&type=mp4"
  },
  {
   "title": "Thanthi One",
   "language": "Tamil",
-  "url": "https://mumt07.tangotv.in/zHjX9OFlTHANTHIONE/index.m3u8",
   "page": "https://bhoomtv.org/live/thanthi-one/",
-  "num": "",
-  "option": "",
-  "logo": "https://dtil.tmsimg.com/assets/s158791_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
+  "option": "Thanthi One",
+  "art": "thanthione",
+  "post": "17818",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://colorsportscreen.com/freetv/play.php?c=c058b0c70275"
  },
  {
   "title": "Sun Music HD",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/kollywood-plus/",
-  "num": "3",
   "option": "Sun Music HD",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sunmusic",
+  "post": "24739",
+  "type": "movie",
+  "feeds": [
+   "3",
+   "4"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=SUN_MUSIC_HD"
  },
  {
   "title": "Sun Music",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/kollywood-plus/",
-  "num": "4",
   "option": "Sun Music",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sunmusic",
+  "post": "24739",
+  "type": "movie",
+  "feeds": [
+   "4",
+   "3"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=SUN_MUSIC"
  },
  {
   "title": "Chutti TV",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/kollywood-plus/",
-  "num": "9",
   "option": "Chutti TV",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "chuttitv",
+  "post": "24739",
+  "type": "movie",
+  "feeds": [
+   "9"
+  ],
+  "player": "https://nxliv.com/snxt/play.php?id=CHUTTI_TV"
  },
  {
   "title": "Makkal TV",
   "language": "Tamil",
-  "url": "https://mumt01.tangotv.in/O5aw8Zn3MAKKALTV/index.m3u8",
   "page": "https://bhoomtv.org/live/makkal-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_MAKKAL_TV/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
+  "option": "Makkal TV - Stream 1",
+  "art": "makkaltv",
+  "post": "198",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2F5k8q87azdy4v-hls-live.wmncdn.net%2FMAKKAL%2F271ddf829afeece44d8732757fba1a66.sdp%2Fplaylist.m3u8&id=198&type=mp4"
  },
  {
   "title": "Vendhar TV",
   "language": "Tamil",
-  "url": "https://mumt04.tangotv.in/m18aqlK4VENDHARTV/index.m3u8",
   "page": "https://bhoomtv.org/live/vendhar-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Vendhar_TV.png",
-  "source": "BhoomTV"
+  "option": "Vendhar TV - Stream 1",
+  "art": "vendhartv",
+  "post": "191",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fda86m1sqpm3o0.cloudfront.net%2F120723%2Fsmil%3Avendhartv.smil%2Fplaylist.m3u8&id=191&type=mp4"
  },
  {
   "title": "Vasanth TV",
   "language": "Tamil",
-  "url": "https://mumt04.tangotv.in/m18aqlK4VASANTHTV/index.m3u8",
   "page": "https://bhoomtv.org/live/vasanth-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://dtil.tmsimg.com/assets/s144068_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
+  "option": "Vasanth TV - Stream 1",
+  "art": "vasanthtv",
+  "post": "192",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fvasanth.pc.cdn.bitgravity.com%2Fvasanth%2Fsecure%2Flive%2Ffeed01%2Fplaylist_b250.m3u8&id=192&type=mp4"
  },
  {
   "title": "DD Tamil (Podhigai)",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/dd-podhigai/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DD_TAMIL/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
- },
- {
-  "language": "Tamil",
-  "title": "DD Tamil (Podhigai) HD",
-  "number": 1,
-  "height": 1080,
-  "url": "https://cdn.pishow.tv/ott/live/1737/master.m3u8",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DD_TAMIL/images/LOGO_HD/image.png",
-  "source": "Existing"
+  "option": "DD Tamil - Stream 1",
+  "art": "ddtamil",
+  "post": "488",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fd2lk5u59tns74c.cloudfront.net%2Fout%2Fv1%2Fabf46b14847e45499f4a47f3a9afe93d%2Findex.m3u8&id=488&type=mp4"
  },
  {
   "title": "Isaiaruvi",
   "language": "Tamil",
-  "url": "https://segment.yuppcdn.net/140622/isaiaruvi/playlist.m3u8",
   "page": "https://bhoomtv.org/live/isai-aruvi/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ISAI_ARUVI/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
+  "option": " Isai Aruvi - Stream 1",
+  "art": "isaiaruvi",
+  "post": "162",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fyuppmedtaorire.akamaized.net%2Fv1%2Fmaster%2Fa0d007312bfd99c47f76b77ae26b1ccdaae76cb1%2Fisaiaruvi_nim_https%2F140622%2Fisaiaruvi%2Fplaylist.m3u8&id=162&type=mp4"
  },
  {
   "title": "Jaya Max",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/jaya-max/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": " Jaya Max",
+  "art": "jayamax",
+  "post": "170",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ]
  },
  {
   "title": "Raj Musix",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/raj-musix/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Raj Musix",
+  "art": "rajmusixtamil",
+  "post": "203",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fproxy.b4uplay.com%2Fhttp%3A%2F%2Flivestream.rajtv.tv%2Fhlslive%2FAdmin%2Fpx08241087%2Flive%2FRaj_Musix%2Fmaster_1.m3u8&id=203&type=mp4"
  },
  {
   "title": "Peppers TV",
   "language": "Tamil",
-  "url": "https://mumt07.tangotv.in/zHjX9OFlPEPPERS/index.m3u8",
   "page": "https://bhoomtv.org/live/peppers-tv/",
-  "num": "",
-  "option": "",
-  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Peppers_TV.png",
-  "source": "BhoomTV"
- },
- {
-  "language": "Tamil",
-  "title": "Peppers TV HD",
-  "number": 1,
-  "height": 751,
-  "url": "https://cdn.pishow.tv/ott/live/1383/master.m3u8",
-  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Peppers_TV.png",
-  "source": "Existing"
+  "option": "Peppers TV - Stream 1",
+  "art": "pepperstv",
+  "post": "1776",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ]
  },
  {
   "title": "Movies Now HD",
   "language": "English",
-  "url": "",
   "page": "https://bhoomtv.org/live/movies-now-hd/",
-  "num": "",
-  "option": "",
-  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_MOVIES_NOW/images/LOGO_HD/image.png",
-  "source": "BhoomTV"
+  "option": "Movies Now HD - Stream 1",
+  "art": "moviesnow",
+  "post": "15240",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ]
  },
  {
   "title": "Sony PIX HD",
   "language": "English",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-dhamaka/",
-  "num": "10",
   "option": "Sony Pix HD",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sonypix",
+  "post": "28005",
+  "type": "movie",
+  "feeds": [
+   "9"
+  ],
+  "player": "https://bhoomsports.online/sliv/play.php?pid=1000198051"
  },
  {
   "title": "MNX HD",
   "language": "English",
-  "url": "",
   "page": "https://bhoomtv.org/live/mnx-hd/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "MNX HD - Stream 1",
+  "art": "mnx",
+  "post": "15255",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ]
  },
  {
   "title": "Romedy Now",
   "language": "English",
-  "url": "",
   "page": "https://bhoomtv.org/live/romedy-now/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Romedy Now - Stream 1",
+  "art": "romedynow",
+  "post": "19147",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ]
  },
  {
   "title": "MN+ HD",
   "language": "English",
-  "url": "",
   "page": "https://bhoomtv.org/live/mn-plus-hd/",
-  "num": "",
-  "option": "",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "MN Plus HD - Stream 1",
+  "art": "mn",
+  "post": "15254",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3"
+  ]
  },
  {
   "title": "Discovery Channel HD",
   "language": "English",
-  "url": "",
   "page": "https://bhoomtv.org/live/discovery-hd/",
-  "num": "",
-  "option": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",
-  "source": "BhoomTV"
+  "option": "Discovery HD - Multi Audio",
+  "art": "discoverychannel",
+  "post": "24329",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://b4uplay.com/api/discovery/play.php?id=discovery_hd"
  },
  {
   "title": "History TV18 HD",
   "language": "English",
-  "url": "",
   "page": "https://bhoomtv.org/live/history-tv18-hd/",
-  "num": "",
-  "option": "",
-  "logo": "https://dtil.tmsimg.com/assets/s143133_ld_h15_aa.png?lock=720x540",
-  "source": "BhoomTV"
+  "option": "History TV18 HD - English",
+  "art": "historytv18",
+  "post": "22171",
+  "type": "movie",
+  "feeds": [
+   "2"
+  ],
+  "player": "https://b4uplay.com/api/proxy/player.php?id=historytv18eng"
  },
  {
   "title": "Animal Planet HD",
   "language": "English",
-  "url": "",
   "page": "https://bhoomtv.org/live/animal-planet-hd/",
-  "num": "",
-  "option": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png",
-  "source": "BhoomTV"
+  "option": "Animal Planet - Multi Audio",
+  "art": "animalplanet",
+  "post": "25461",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://b4uplay.com/api/discovery/play.php?id=apl_hd"
  },
  {
   "title": "Sony BBC Earth HD",
   "language": "English",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-dhamaka/",
-  "num": "9",
   "option": "Sony BBC Earth HD",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "sonybbcearth",
+  "post": "28005",
+  "type": "movie",
+  "feeds": [
+   "8"
+  ],
+  "player": "https://bhoomsports.online/sliv/play.php?pid=1000198050"
  },
  {
   "title": "TLC HD",
   "language": "English",
-  "url": "",
   "page": "https://bhoomtv.org/live/tlc-hd/",
-  "num": "",
-  "option": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png",
-  "source": "BhoomTV"
+  "option": "TLC HD - Dual Audio",
+  "art": "tlc",
+  "post": "28235",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://b4uplay.com/api/discovery/play.php?id=tlc"
  },
  {
   "title": "Investigation Discovery (ID) HD",
   "language": "English",
-  "url": "",
   "page": "https://bhoomtv.org/live/investigation-discovery-hd/",
-  "num": "",
-  "option": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png",
-  "source": "BhoomTV"
+  "option": "ID HD - Dual Audio",
+  "art": "investigationdiscovery",
+  "post": "25462",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ],
+  "player": "https://b4uplay.com/api/discovery/play.php?id=discovery_id"
  },
  {
   "title": "Bollywood Movies",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-movies/",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Bollywood Movies",
+  "art": "bollywoodmovies",
+  "post": "25609",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fvods2.aynaott.com%2Fhindimovies%2Fplaylist.m3u8&id=25609&type=mp4"
  },
  {
   "title": "Bollywood Pictures",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-pictures/",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Bollywood Pictures HD",
+  "art": "bollywoodpictures",
+  "post": "27988",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=5"
  },
  {
   "title": "Bollywood Colors",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-colors/",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Colors HD",
+  "art": "colors",
+  "post": "24886",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "player": "https://b4uplay.com/api/vizha/play.php?id=144"
  },
  {
   "title": "Bollywood Gold",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-gold/",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Bollywood Gold",
+  "art": "bollywoodgold",
+  "post": "24830",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ]
  },
  {
   "title": "NH BollyFlix",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/nh-bollyflix/",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "NH BollyFlix - Stream 1",
+  "art": "nhbollyflix",
+  "post": "21272",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ]
  },
  {
   "title": "Anmol Cinema 2",
   "language": "Hindi",
-  "url": "",
   "page": "https://bhoomtv.org/live/bollywood-cinema/",
-  "num": "9",
   "option": "Anmol Cinema 2",
-  "logo": "",
-  "source": "BhoomTV"
+  "art": "zeeanmolcinema2",
+  "post": "24839",
+  "type": "movie",
+  "feeds": [
+   "7"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=10"
  },
  {
   "title": "Tamil Thirai",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/tamil-thirai/",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Tamil Thirai SD",
+  "art": "tamilthirai",
+  "post": "25024",
+  "type": "movie",
+  "feeds": [
+   "1"
+  ],
+  "player": "https://b4uplay.com/api/vyz/play.php?id=30"
  },
  {
   "title": "Thalaivar Hits",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/thalaivar-hits/",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "Thalaivar Hits - Stream 1",
+  "art": "thalaivarhits",
+  "post": "27012",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2"
+  ]
  },
  {
   "title": "NH Tamil Gold",
   "language": "Tamil",
-  "url": "",
   "page": "https://bhoomtv.org/live/nh-tamil-gold/",
-  "logo": "",
-  "source": "BhoomTV"
+  "option": "NH Tamil Gold - Stream 1",
+  "art": "nhtamilgold",
+  "post": "26337",
+  "type": "movie",
+  "feeds": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fd3arbp6l7f096k.cloudfront.net%2Fv1%2Fmaster%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fpb-gv6wgpbb4mgwk%2Fplaylist.m3u8%3Fads.ads_cdn%3Dcf%26ads.app_domain%3DAPP_DOMAIN%26ads.cdn%3Dcf&id=26337&type=mp4"
  }
 ]
