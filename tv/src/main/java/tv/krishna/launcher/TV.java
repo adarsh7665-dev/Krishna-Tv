@@ -20,6 +20,8 @@ public class TV extends Activity {
  WebView home, embedded;
  TextView loading;
  int generation;
+ final android.os.Handler timer=new android.os.Handler(android.os.Looper.getMainLooper());
+ Future<?> lookup;
  boolean playing, monitoring;
  String monitor;
  ExecutorService pool=Executors.newFixedThreadPool(3);
@@ -73,8 +75,11 @@ public class TV extends Activity {
    Map<String,String> players=new HashMap<>();
    List<String> feeds=new ArrayList<>();
    int index;
-   boolean refreshed;
+   boolean refreshed, retriedEmbed;
+   long deadline;
+   final JSONObject item;
    Channel(JSONObject item){
+     this.item=item;
      page=item.optString("page");
      title=item.optString("title");
      option=item.optString("option");
@@ -98,11 +103,6 @@ public class TV extends Activity {
    runOnUiThread(()->{
      if(loading!=null || isDestroyed())return;
      Channel c=new Channel(item);
-     String last=getPreferences(0).getString(c.page+c.option,"");
-     if(!last.equals(c.feed()) && c.feeds.remove(last)){
-
-       c.feeds.add(0,last);
-     }
      loading=new TextView(this);
      loading.setGravity(Gravity.CENTER);
      loading.setTextColor(0xff9eeaca);
@@ -114,7 +114,7 @@ public class TV extends Activity {
      home.setVisibility(View.INVISIBLE);
      getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
      getWindow().getDecorView().setSystemUiVisibility(5894);
-     start(c,false);
+     begin(c);
    });
  }
  static String family(String label){
@@ -148,45 +148,87 @@ public class TV extends Activity {
    if(!url.startsWith("https://"))throw new Exception("Invalid player");
    return url;
  }
+ void begin(Channel c){
+   c.deadline=android.os.SystemClock.elapsedRealtime()+75000;
+   start(c,false);
+ }
  void start(Channel c,boolean reload){
    int token=++generation;
+   timer.removeCallbacksAndMessages(null);
+   if(lookup!=null)lookup.cancel(true);
    releaseView();
    playing=false;
+   long remaining=c.deadline-android.os.SystemClock.elapsedRealtime();
+   if(remaining<=0){unavailable(c);return;}
+   timer.postDelayed(()->{if(token==generation && !playing)unavailable(c);},remaining);
    loading.setVisibility(View.VISIBLE);
    loading.requestFocus();
    loading.setText(c.title+(reload?"  ·  Reconnecting…":c.index==0?"  ·  Opening…":"  ·  Trying another stream…"));
    String bundled=reload?null:c.players.remove(c.feed());
    if(bundled!=null){
-     open(c,bundled,token);
+     open(c,bundled,token,false);
      return;
    }
-   pool.execute(()->{
+   Channel next=new Channel(c.item);
+   next.index=c.index;
+   next.feeds=new ArrayList<>(c.feeds);
+   next.post=c.post;
+   next.type=c.type;
+   next.players=new HashMap<>(c.players);
+   next.deadline=c.deadline;
+   next.refreshed=c.refreshed;
+   next.retriedEmbed=c.retriedEmbed;
+   Runnable timeout=()->retry(c,token);
+   timer.postDelayed(timeout,reload?11000:6500);
+   lookup=pool.submit(()->{
      try{
-       if(reload)refresh(c);
-       String url=resolve(c);
-       runOnUiThread(()->{if(token==generation)open(c,url,token);});
+       if(reload)refresh(next);
+       String url=resolve(next);
+       runOnUiThread(()->{
+         if(token!=generation)return;
+         timer.removeCallbacks(timeout);
+         open(next,url,token,reload);
+       });
      }catch(Exception e){runOnUiThread(()->retry(c,token));}
    });
  }
+ void unavailable(Channel c){
+   closePlayer();
+   new AlertDialog.Builder(this).setMessage(c.title+" couldn't start. Check the TV connection or try again.")
+     .setPositiveButton("Try again",(dialog,which)->play(findId(c.item)))
+     .setNegativeButton("Back to channels",null).show();
+ }
+ String findId(JSONObject item){
+   for(Map.Entry<String,JSONObject> entry:records.entrySet())
+     if(entry.getValue()==item)return entry.getKey();
+   return "";
+ }
  void retry(Channel c,int token){
    if(token!=generation || isDestroyed())return;
+   if(playing)c.deadline=android.os.SystemClock.elapsedRealtime()+75000;
    if(c.index+1<c.feeds.size()){
      c.index++;
      start(c,false);
    }else if(!c.refreshed){
      c.refreshed=true;
      start(c,true);
-   }else{
-     closePlayer();
-     new AlertDialog.Builder(this).setMessage(c.title+" is unavailable right now.")
-       .setPositiveButton("Back to channels",null).show();
-   }
+   }else unavailable(c);
  }
- void open(Channel c,String url,int token){
+ void open(Channel c,String url,int token,boolean fallback){
+   boolean wrapped=monitoring && (fallback || "nxliv.com".equalsIgnoreCase(android.net.Uri.parse(url).getHost()));
    WebView view=new WebView(this);
+   Runnable failure=()->{
+     if(token!=generation||embedded!=view)return;
+     if(monitoring && !playing && !wrapped && !c.retriedEmbed){
+       c.retriedEmbed=true;
+       releaseView();
+       open(c,url,token,true);
+     }else retry(c,token);
+   };
    embedded=view;
    view.setBackgroundColor(0xff211b1c);
    WebSettings settings=view.getSettings();
+   settings.setCacheMode(WebSettings.LOAD_DEFAULT);
    settings.setJavaScriptEnabled(true);
    settings.setDomStorageEnabled(true);
    settings.setAllowFileAccess(false);
@@ -196,13 +238,32 @@ public class TV extends Activity {
    settings.setJavaScriptCanOpenWindowsAutomatically(false);
    CookieManager.getInstance().setAcceptThirdPartyCookies(view,true);
    if(monitoring)WebViewCompat.addDocumentStartJavaScript(view,monitor,Collections.singleton("*"));
+   final long[] progress={android.os.SystemClock.elapsedRealtime()};
    view.setWebViewClient(new WebViewClient(){
+     public void onLoadResource(WebView w,String resource){
+       if(resource.contains(".js") || resource.contains(".m3u8") || resource.contains(".mpd") ||
+          resource.contains(".ts") || resource.contains(".m4s") || resource.contains(".mp4"))
+         progress[0]=android.os.SystemClock.elapsedRealtime();
+     }
      public void onPageFinished(WebView w,String loaded){
-       if(token!=generation||playing||!monitoring)return;
-       w.postDelayed(()->{if(token==generation&&!playing)retry(c,token);},20000);
+       if(token!=generation || embedded!=w)return;
+       if(!monitoring&&!wrapped)w.evaluateJavascript(monitor,null);
+     }
+     public void onReceivedError(WebView w,WebResourceRequest req,WebResourceError err){
+       if(req.isForMainFrame()&&embedded==w)timer.post(failure);
+     }
+     public void onReceivedHttpError(WebView w,WebResourceRequest req,WebResourceResponse res){
+       if(req.isForMainFrame()&&embedded==w)timer.post(failure);
+     }
+     public boolean onRenderProcessGone(WebView w,RenderProcessGoneDetail detail){
+       if(embedded==w)timer.post(failure);
+       return true;
      }
      public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest request){
-       return request.isForMainFrame() || !"https".equals(request.getUrl().getScheme());
+       if(!"https".equals(request.getUrl().getScheme()))return true;
+       if(!request.isForMainFrame())return false;
+       return wrapped || !android.net.Uri.parse(url).getPath().equals(request.getUrl().getPath())
+         || !android.net.Uri.parse(url).getAuthority().equals(request.getUrl().getAuthority());
      }
      public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest req){
        String h=req.getUrl().getHost();
@@ -213,16 +274,17 @@ public class TV extends Activity {
    });
    view.setWebChromeClient(new WebChromeClient(){
      public boolean onConsoleMessage(ConsoleMessage msg){
-       if(token!=generation)return true;
-       if("kt:failed".equals(msg.message()))view.post(()->retry(c,token));
+       if(token!=generation||view!=embedded)return true;
+       if("kt:failed".equals(msg.message()))timer.post(failure);
        if("kt:playing".equals(msg.message())&&!playing){
          playing=true;
+         timer.removeCallbacksAndMessages(null);
          loading.setVisibility(View.GONE);
          view.requestFocus();
          view.postDelayed(()->{
            if(token!=generation)return;
            c.refreshed=false;
-           getPreferences(0).edit().putString(c.page+c.option,c.feed()).apply();
+           c.retriedEmbed=false;
          },20000);
        }
        return true;
@@ -233,13 +295,26 @@ public class TV extends Activity {
      +"<iframe allow='autoplay; encrypted-media; fullscreen' allowfullscreen sandbox='allow-scripts allow-same-origin allow-presentation'></iframe>"
      +"<script>const f=document.querySelector('iframe');window.addEventListener('message',e=>{if(e.source===f.contentWindow && (e.data==='kt:failed'||e.data==='kt:playing'))console.info(e.data)});"
      +"f.src="+JSONObject.quote(url).replace("<","\\u003c")+";</script>";
-   view.loadDataWithBaseURL(c.page,html,"text/html","UTF-8",null);
-   view.postDelayed(()->{
-     if(token!=generation||playing)return;
+   if(wrapped)view.loadDataWithBaseURL(c.page,html,"text/html","UTF-8",null);
+   else {
+     android.net.Uri address=android.net.Uri.parse(url);
+     if("bhoomtv.org".equals(address.getHost()) && "/jwplayer/".equals(address.getPath()))
+       address=address.buildUpon().appendQueryParameter("_kt",Long.toString(System.currentTimeMillis())).build();
+     view.loadUrl(address.toString(),Collections.singletonMap("Referer",c.page));
+   }
+   timer.postDelayed(()->{
+     if(token!=generation||playing||embedded!=view)return;
      loading.setVisibility(View.GONE);
      view.requestFocus();
    },2200);
-   view.postDelayed(()->{if(token==generation && monitoring && !playing)retry(c,token);},65000);
+   timer.postDelayed(new Runnable(){
+     public void run(){
+       if(token!=generation||embedded!=view||playing)return;
+       long idle=android.os.SystemClock.elapsedRealtime()-progress[0];
+       if(idle>=18000)failure.run();
+       else timer.postDelayed(this,18000-idle);
+     }
+   },18000);
  }
  void releaseView(){
    if(embedded==null)return;
@@ -251,6 +326,8 @@ public class TV extends Activity {
  }
  void closePlayer(){
    generation++;
+   timer.removeCallbacksAndMessages(null);
+   if(lookup!=null)lookup.cancel(true);
    getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
    releaseView();
    if(loading!=null)frame.removeView(loading);
@@ -259,6 +336,10 @@ public class TV extends Activity {
    home.requestFocus();
  }
  public void onBackPressed(){if(loading!=null)closePlayer();else super.onBackPressed();}
+ protected void onResume(){
+   super.onResume();
+   if(embedded!=null)embedded.onResume();
+ }
  protected void onStop(){if(loading!=null)closePlayer();super.onStop();}
  protected void onDestroy(){pool.shutdownNow();home.destroy();super.onDestroy();}
 }
