@@ -1,7 +1,7 @@
 name: Assemble Android TV APK
 on:
   push:
-    branches: [android-tv-3-2]
+    branches: [android-tv-4-0]
     paths: ['tv/**', '.github/workflows/android-tv.yml']
 permissions:
   contents: write
@@ -17,6 +17,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Package local channel logos
+        run: |
+          python3 - <<'PY'
+          import base64, json, pathlib, re
+          assets = pathlib.Path('tv/src/main/assets')
+          directory = assets / 'logos'
+          directory.mkdir(exist_ok=True)
+          logos = json.loads(pathlib.Path('tv/logos.json').read_text())
+          for item in json.loads((assets / 'channels.json').read_text()):
+              name = item['art']
+              assert re.fullmatch('[a-z0-9]+', name)
+              image = base64.b64decode(logos[name], validate=True)
+              assert image[8:12] == b'WEBP'
+              (directory / (name + '.webp')).write_bytes(image)
+          PY
       - run: gradle -p tv assembleDebug
       - name: Verify signed APK
         run: |
@@ -25,4 +40,4 @@ jobs:
       - name: Publish APK
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create android-tv-3.2 KrishnaTV.apk --target "$GITHUB_SHA" --title "KrishnaTV Android TV 3.2" --notes "Standalone Android TV installation package."
+        run: gh release create android-tv-4.0 KrishnaTV.apk --target "$GITHUB_SHA" --title "KrishnaTV Android TV 4.0" --notes "Standalone Android TV installation package."
