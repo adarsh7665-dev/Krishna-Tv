@@ -69,7 +69,8 @@ public class TV extends Activity {
 
  static class Channel {
    final String page, title, option;
-   String post,type,initialPlayer;
+   String post,type;
+   Map<String,String> players=new HashMap<>();
    List<String> feeds=new ArrayList<>();
    int index;
    boolean refreshed;
@@ -77,11 +78,17 @@ public class TV extends Activity {
      page=item.optString("page");
      title=item.optString("title");
      option=item.optString("option");
-     initialPlayer=item.optString("player");
+
      post=item.optString("post");
      type=item.optString("type");
      JSONArray ids=item.optJSONArray("feeds");
-     for(int i=0;i<ids.length();i++) feeds.add(ids.optString(i));
+     JSONObject alternates=item.optJSONObject("alternates");
+     for(int i=0;i<ids.length();i++){
+       String id=ids.optString(i);
+       feeds.add(id);
+       String player=i==0?item.optString("player"):alternates==null?"":alternates.optString(id);
+       if(player.startsWith("https://"))players.put(id,player);
+     }
    }
    String feed(){return feeds.get(index);}
  }
@@ -93,7 +100,7 @@ public class TV extends Activity {
      Channel c=new Channel(item);
      String last=getPreferences(0).getString(c.page+c.option,"");
      if(!last.equals(c.feed()) && c.feeds.remove(last)){
-       c.initialPlayer="";
+
        c.feeds.add(0,last);
      }
      loading=new TextView(this);
@@ -127,6 +134,7 @@ public class TV extends Activity {
      if(name.equalsIgnoreCase(c.option))ids.add(0,number);else ids.add(number);
    }
    if(ids.isEmpty())throw new Exception("No matching channel");
+   c.players.clear();
    c.feeds=ids;
    c.index=0;
  }
@@ -145,11 +153,11 @@ public class TV extends Activity {
    releaseView();
    playing=false;
    loading.setVisibility(View.VISIBLE);
+   loading.requestFocus();
    loading.setText(c.title+(reload?"  ·  Reconnecting…":c.index==0?"  ·  Opening…":"  ·  Trying another stream…"));
-   if(!c.initialPlayer.isEmpty()){
-     String url=c.initialPlayer;
-     c.initialPlayer="";
-     open(c,url,token);
+   String bundled=reload?null:c.players.remove(c.feed());
+   if(bundled!=null){
+     open(c,bundled,token);
      return;
    }
    pool.execute(()->{
@@ -189,6 +197,10 @@ public class TV extends Activity {
    CookieManager.getInstance().setAcceptThirdPartyCookies(view,true);
    if(monitoring)WebViewCompat.addDocumentStartJavaScript(view,monitor,Collections.singleton("*"));
    view.setWebViewClient(new WebViewClient(){
+     public void onPageFinished(WebView w,String loaded){
+       if(token!=generation||playing||!monitoring)return;
+       w.postDelayed(()->{if(token==generation&&!playing)retry(c,token);},20000);
+     }
      public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest request){
        return request.isForMainFrame() || !"https".equals(request.getUrl().getScheme());
      }
@@ -227,7 +239,7 @@ public class TV extends Activity {
      loading.setVisibility(View.GONE);
      view.requestFocus();
    },2200);
-   view.postDelayed(()->{if(token==generation && monitoring && !playing)retry(c,token);},15000);
+   view.postDelayed(()->{if(token==generation && monitoring && !playing)retry(c,token);},65000);
  }
  void releaseView(){
    if(embedded==null)return;
