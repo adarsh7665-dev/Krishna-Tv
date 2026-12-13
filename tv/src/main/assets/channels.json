@@ -151,7 +151,10 @@
    "2",
    "4"
   ],
-  "player": "https://bhoomsports.online/sliv/play.php?pid=1000198052"
+  "player": "https://bhoomsports.online/sliv/play.php?pid=1000198052",
+  "alternates": {
+   "4": "https://bhoomsports.online/sliv/play.php?pid=1000196518"
+  }
  },
  {
   "title": "Sony MAX",
@@ -176,10 +179,13 @@
   "post": "24839",
   "type": "movie",
   "feeds": [
-   "1",
-   "2"
+   "2",
+   "1"
   ],
-  "player": "https://b4uplay.com/api/vyz/play.php?id=9"
+  "player": "https://bhoomtv.org/jwplayer/?source=https%3A%2F%2Fda86m1sqpm3o0.cloudfront.net%2F230822%2Fzeecinemaapachd.smil%2Fplaylist.m3u8&id=24839&type=mp4",
+  "alternates": {
+   "1": "https://b4uplay.com/api/vyz/play.php?id=9"
+  }
  },
  {
   "title": "Colors Cineplex HD",
