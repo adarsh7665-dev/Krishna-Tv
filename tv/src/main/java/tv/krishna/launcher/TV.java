@@ -100,7 +100,7 @@ public class TV extends Activity {
      loading.setGravity(Gravity.CENTER);
      loading.setTextColor(0xff9eeaca);
      loading.setTextSize(22);
-     loading.setBackgroundColor(0xffed211b1c);
+     loading.setBackgroundColor(0xff211b1c);
      loading.setFocusable(true);
      frame.addView(loading);
      loading.requestFocus();
