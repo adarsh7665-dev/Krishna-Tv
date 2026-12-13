@@ -1,7 +1,7 @@
 name: Assemble Android TV APK
 on:
   push:
-    branches: [android-tv-4-2]
+    branches: [android-tv-4-3]
     paths: ['tv/**', '.github/workflows/android-tv.yml']
 permissions:
   contents: write
@@ -40,4 +40,4 @@ jobs:
       - name: Publish APK
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create android-tv-4.2 KrishnaTV.apk --target "$GITHUB_SHA" --title "KrishnaTV Android TV 4.2" --notes "Standalone Android TV installation package."
+        run: gh release create android-tv-4.3 KrishnaTV.apk --target "$GITHUB_SHA" --title "KrishnaTV Android TV 4.3" --notes "Standalone Android TV installation package."
